@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23043842.svg)](https://doi.org/10.5281/zenodo.23043842)
 
-Archived on Zenodo: concept DOI [10.5281/zenodo.23043842](https://doi.org/10.5281/zenodo.23043842) (all versions); version 3.0.0, the state reported in the AIIT 2026 paper: [10.5281/zenodo.23043843](https://doi.org/10.5281/zenodo.23043843).
+Archived on Zenodo: concept DOI [10.5281/zenodo.23043842](https://doi.org/10.5281/zenodo.23043842) (all versions); version 3.0.0, the state reported in the AIIT 2026 paper: [10.5281/zenodo.23043843](https://doi.org/10.5281/zenodo.23043843); version 3.1.0, with the knowledge layer and the Power BI project: [10.5281/zenodo.23259699](https://doi.org/10.5281/zenodo.23259699).
 
 Intelligent AI framework for **visual analytics, monitoring, and prediction** of digital transformation (Digital Maturity Index — DMI).
 
