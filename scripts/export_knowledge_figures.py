@@ -1,4 +1,4 @@
-"""Figures of the knowledge-layer evaluation (300 dpi PNG, English labels).
+"""Figures of the knowledge-layer evaluation (600 dpi PNG, English labels).
 
     python scripts/export_knowledge_figures.py
 
@@ -35,7 +35,7 @@ plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": MUTED, "axes.labelcolor": INK2,
     "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
-    "legend.frameon": False, "savefig.dpi": 300, "savefig.bbox": "tight", "figure.facecolor": "white",
+    "legend.frameon": False, "savefig.dpi": 600, "savefig.bbox": "tight", "figure.facecolor": "white",
 })
 
 
