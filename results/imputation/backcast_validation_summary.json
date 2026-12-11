@@ -1,0 +1,85 @@
+{
+  "max_gap_years": 2,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "patterns": {
+    "x7_first_edition_2020": {
+      "cutoff_year": 2019,
+      "reconstructed_years": [
+        2012,
+        2017
+      ],
+      "indicators": [
+        "C1",
+        "C2",
+        "X1",
+        "X10",
+        "X2",
+        "X3",
+        "X4",
+        "X6",
+        "X8",
+        "X9"
+      ],
+      "cells_scored": 645,
+      "overall_nrmse_by_method": {
+        "carry_back": 0.5765769926661901,
+        "country_mean": 0.6222166575099769,
+        "mice_country_aware": 0.7297089866819663
+      },
+      "median_nrmse_by_method": {
+        "carry_back": 0.4540541190277109,
+        "country_mean": 0.5442197067099809,
+        "mice_country_aware": 0.8091584198346209
+      },
+      "mice_better_than_carry_back": 1,
+      "mice_better_than_country_mean": 3,
+      "n_indicators": 10
+    },
+    "x5_first_values_2023": {
+      "cutoff_year": 2022,
+      "reconstructed_years": [
+        2012,
+        2020
+      ],
+      "indicators": [
+        "C1",
+        "C2",
+        "X1",
+        "X10",
+        "X2",
+        "X3",
+        "X4",
+        "X6",
+        "X8",
+        "X9"
+      ],
+      "cells_scored": 970,
+      "overall_nrmse_by_method": {
+        "carry_back": 0.5605827302076537,
+        "country_mean": 0.580993055212564,
+        "mice_country_aware": 0.6458702117775739
+      },
+      "median_nrmse_by_method": {
+        "carry_back": 0.5320032359621678,
+        "country_mean": 0.5549891280062874,
+        "mice_country_aware": 0.5957556811826357
+      },
+      "mice_better_than_carry_back": 2,
+      "mice_better_than_country_mean": 4,
+      "n_indicators": 10
+    }
+  },
+  "random_mask_published_pool_same_indicators": {
+    "baseline_country_mean": 0.3415652528351605,
+    "baseline_global_median": 1.0156407754614172,
+    "baseline_group_year_mean": 0.8058069121198235,
+    "mice_country_aware": 0.18691402303601157,
+    "mice_group_only": 0.21799199289805346
+  }
+}

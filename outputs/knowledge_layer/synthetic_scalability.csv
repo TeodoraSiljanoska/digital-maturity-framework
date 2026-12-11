@@ -1,0 +1,5 @@
+factor,countries,triples,individuals,cells,build_s,hermit_consistent,hermit_reason_s,hermit_reason_s_runs,hermit_java_peak_mb,hermit_java_peak_mb_runs,shacl_conforms,shacl_s,python_peak_mb,wall_s,java_heap_mb
+1,12,43969,3547,3117,2.7,True,24.2,24.44;24.2;22.83,383.3,320.2;367.7;383.3,True,177.77,236.9,259,
+2,24,85711,6904,6234,3.6,True,77.46,79.08;77.46;76.88,730.9,624.2;695.9;730.9,True,369.57,335.9,615,
+4,48,169195,13618,12468,6.1,True,346.57,363.8;346.57;295.05,1197.4,788.4;1197.4;800.1,True,778.22,523.9,1805,
+8,96,336163,27046,24936,7.8,True,1757.06,1757.06,1812.8,1812.8,True,1966.8,776.1,3748,4000.0

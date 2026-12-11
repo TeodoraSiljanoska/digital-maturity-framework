@@ -1,0 +1,20 @@
+state,source,cells,record_same_year,value_ok,edition_ok,method_ok,forward_1,forward_2,backward_1,backward_2,min_distance,several_candidates
+carried_forward,ncsi,24,0.0,24.0,0.0,0.0,0.0,0.0,12.0,12.0,1.0,6.0
+carried_forward,oxford_insights,36,0.0,36.0,0.0,0.0,12.0,0.0,12.0,12.0,1.0,0.0
+carried_forward,un_egdi,168,0.0,168.0,0.0,0.0,168.0,0.0,0.0,0.0,1.0,0.0
+carried_forward,undp,24,0.0,24.0,0.0,0.0,12.0,12.0,0.0,0.0,1.0,11.0
+carried_forward,world_bank,61,0.0,61.0,0.0,0.0,50.0,10.0,1.0,0.0,1.0,0.0
+carried_forward,world_bank_context,119,0.0,119.0,0.0,0.0,73.0,16.0,16.0,14.0,1.0,1.0
+mice_imputed,ncsi,123,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0
+mice_imputed,oxford_insights,72,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0
+mice_imputed,world_bank,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0
+official,gii,168,168.0,168.0,168.0,168.0,0.0,0.0,0.0,0.0,0.0,0.0
+official,ncsi,21,21.0,21.0,21.0,21.0,0.0,0.0,0.0,0.0,0.0,0.0
+official,oxford_insights,60,60.0,60.0,60.0,60.0,0.0,0.0,0.0,0.0,0.0,0.0
+official,un_egdi,168,168.0,168.0,168.0,168.0,0.0,0.0,0.0,0.0,0.0,0.0
+official,undp,144,144.0,144.0,144.0,144.0,0.0,0.0,0.0,0.0,0.0,0.0
+official,world_bank,942,942.0,942.0,942.0,942.0,0.0,0.0,0.0,0.0,0.0,0.0
+official,world_bank_context,814,814.0,814.0,814.0,814.0,0.0,0.0,0.0,0.0,0.0,0.0
+record_not_in_graph,Government AI Readiness Index 2019,12,,,,,,,,,,
+record_not_in_graph,NCSI 2016-2023 (legacy methodology),12,,,,,,,,,,
+records_total,all,2341,,,,,,,,,,

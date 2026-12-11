@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0",
+  "version": "3.3.0",
   "context": {
     "n_values": 814,
     "provenance": {
@@ -147,17 +147,38 @@
       }
     }
   },
+  "owl_metrics": {
+    "available": true,
+    "axioms": 43734,
+    "logical_axioms": 39735,
+    "declarations": 3693,
+    "classes": 65,
+    "object_properties": 38,
+    "data_properties": 37,
+    "individuals": 3580,
+    "annotation_properties": 10,
+    "subclass_of": 53,
+    "equivalent_classes": 12,
+    "disjoint_classes": 7,
+    "functional_object_properties": 12,
+    "functional_data_properties": 22,
+    "sub_property_chains": 2,
+    "class_assertions": 3612,
+    "object_property_assertions": 22908,
+    "data_property_assertions": 12983,
+    "annotation_assertions": 306
+  },
   "graph": {
-    "triples": 43919,
+    "triples": 43969,
     "tbox_triples": 830,
     "classes": 78,
     "object_properties": 38,
     "datatype_properties": 37,
-    "individuals": 3541,
+    "individuals": 3547,
     "score_entries": 3117,
     "time_series": 228,
     "estimates": 30,
-    "forecast_scores": 18,
+    "forecast_scores": 22,
     "dispersion_readings": 14,
     "explanations": 12,
     "analytic_views": 4,
@@ -179,7 +200,7 @@
       "score_entries": 3117,
       "series": 228,
       "estimates": 30,
-      "forecast_scores": 18,
+      "forecast_scores": 22,
       "dispersion_readings": 14,
       "explanations": 12,
       "shap_model": "ridge",
@@ -189,8 +210,8 @@
   "hermit": {
     "consistent": true,
     "error": null,
-    "load_s": 0.6,
-    "reason_s": 20.07,
+    "load_s": 0.63,
+    "reason_s": 18.62,
     "inferred_counts": {
       "OfficialEntry": 2317,
       "CarriedEntry": 432,
@@ -236,37 +257,37 @@
     "conforms": true,
     "n_results": 0,
     "by_component": {},
-    "seconds": 190.38,
+    "seconds": 163.49,
     "text": ""
   },
   "qb_integrity": {
     "IC-1 unique data set": {
       "violated": false,
-      "ms": 13.0
+      "ms": 11.9
     },
     "IC-2 unique DSD": {
       "violated": false,
-      "ms": 13.0
+      "ms": 10.5
     },
     "IC-3 DSD includes measure": {
       "violated": false,
-      "ms": 6.2
+      "ms": 6.4
     },
     "IC-4 dimensions have range": {
       "violated": false,
-      "ms": 7.2
+      "ms": 5.8
     },
     "IC-11 all dimensions required": {
       "violated": false,
-      "ms": 1671.8
+      "ms": 2011.5
     },
     "IC-12 no duplicate observations": {
       "violated": false,
-      "ms": 1151.0
+      "ms": 1315.2
     },
     "IC-14 all measures present": {
       "violated": false,
-      "ms": 697.3
+      "ms": 812.3
     }
   },
   "competency_questions": {
@@ -274,7 +295,7 @@
       "question": "By which collection method is each indicator obtained?",
       "passed": true,
       "n_rows": 19,
-      "ms": 17.8,
+      "ms": 19.3,
       "answer": [
         [
           "C1",
@@ -358,7 +379,7 @@
       "question": "Which provenance states do the cells of North Macedonia in 2025 have?",
       "passed": true,
       "n_rows": 3,
-      "ms": 24.1,
+      "ms": 23.0,
       "answer": [
         [
           "carried_forward",
@@ -377,15 +398,23 @@
     "CQ3": {
       "question": "In which process phase is each forecasting model assigned?",
       "passed": true,
-      "n_rows": 9,
-      "ms": 11.1,
+      "n_rows": 11,
+      "ms": 12.1,
       "answer": [
+        [
+          "ar1",
+          "Predict"
+        ],
         [
           "catboost",
           "Predict"
         ],
         [
           "catboost_arx",
+          "Predict"
+        ],
+        [
+          "drift",
           "Predict"
         ],
         [
@@ -422,7 +451,7 @@
       "question": "Which five indicators have the highest mean |SHAP|, and for which model?",
       "passed": true,
       "n_rows": 5,
-      "ms": 12.4,
+      "ms": 11.9,
       "answer": [
         [
           "X4",
@@ -450,7 +479,7 @@
       "question": "What are the values, provenance, edition and source of the cells of North Macedonia in 2025?",
       "passed": true,
       "n_rows": 19,
-      "ms": 23.3,
+      "ms": 22.9,
       "answer": [
         [
           "C1",
@@ -553,7 +582,7 @@
       "question": "How many countries, indicators and cells does the graph hold?",
       "passed": true,
       "n_rows": 1,
-      "ms": 11.1,
+      "ms": 32.6,
       "answer": [
         [
           "12",
@@ -565,7 +594,7 @@
       "question": "Which country series have no published value at all?",
       "passed": true,
       "n_rows": 2,
-      "ms": 8.7,
+      "ms": 20.7,
       "answer": [
         [
           "Z3",
@@ -581,7 +610,7 @@
       "question": "What share of the composite-component cells of the Balkan group is published in each year?",
       "passed": true,
       "n_rows": 14,
-      "ms": 194.4,
+      "ms": 303.6,
       "answer": [
         [
           "2012",
@@ -659,7 +688,7 @@
       "question": "What is the latest published value of each context indicator for North Macedonia, and to which pillar is it related?",
       "passed": true,
       "n_rows": 6,
-      "ms": 776.3,
+      "ms": 841.6,
       "answer": [
         [
           "Z1",
@@ -703,7 +732,7 @@
       "question": "Which lagged indicators are significant at 5% in the single-imputation and in the pooled fixed-effects estimates?",
       "passed": true,
       "n_rows": 12,
-      "ms": 16.9,
+      "ms": 14.7,
       "answer": [
         [
           "context_official_only",
@@ -759,7 +788,7 @@
       "question": "How did the cross-country coefficient of variation of the DMI change between 2012 and 2025?",
       "passed": true,
       "n_rows": 2,
-      "ms": 14.1,
+      "ms": 12.9,
       "answer": [
         [
           "2012",
@@ -774,12 +803,28 @@
     "CQ12": {
       "question": "Which models beat the persistence forecast with a bootstrap interval entirely below zero?",
       "passed": true,
-      "n_rows": 1,
-      "ms": 14.8,
+      "n_rows": 5,
+      "ms": 16.3,
       "answer": [
         [
           "DMI_mice",
+          "ar1"
+        ],
+        [
+          "DMI_mice",
+          "drift"
+        ],
+        [
+          "DMI_mice",
           "ridge_arx"
+        ],
+        [
+          "DMI_official_only",
+          "ar1"
+        ],
+        [
+          "DMI_official_only",
+          "drift"
         ]
       ]
     },
@@ -787,7 +832,7 @@
       "question": "From which editions were the published values of the AI Readiness Index read?",
       "passed": true,
       "n_rows": 5,
-      "ms": 15.7,
+      "ms": 13.6,
       "answer": [
         [
           "Government AI Readiness Index 2020",
@@ -815,7 +860,7 @@
       "question": "Which analytic views show context indicators, and which slicer fields do they offer?",
       "passed": true,
       "n_rows": 7,
-      "ms": 28.5,
+      "ms": 21.8,
       "answer": [
         [
           "Context indicators",
@@ -855,16 +900,41 @@
     "distributions": 5
   },
   "timing_s": {
-    "context": 0.19,
-    "timeseries": 46.23,
-    "association": 0.83,
-    "graph_build": 1.28,
-    "serialise": 2.78,
-    "hermit_total": 21.09,
-    "shacl": 190.61,
-    "competency_questions": 1.24
+    "context": 0.48,
+    "timeseries": 56.4,
+    "association": 0.66,
+    "graph_build": 1.07,
+    "serialise": 2.29,
+    "owl_metrics": 3.05,
+    "hermit_total": 19.85,
+    "shacl": 163.78,
+    "competency_questions": 1.48
   },
   "rolling_origin": [
+    {
+      "target": "DMI_mice",
+      "model": "ar1",
+      "n_forecasts": 96,
+      "rmse": 1.4587520629190351,
+      "mae": 1.0558854564115863,
+      "delta_rmse_vs_persistence": -0.575879708371122,
+      "delta_ci_low": -0.7976693770424701,
+      "delta_ci_high": -0.3434145921165413,
+      "origins_beating_persistence": 6,
+      "n_origins": 8
+    },
+    {
+      "target": "DMI_mice",
+      "model": "drift",
+      "n_forecasts": 96,
+      "rmse": 1.5676889191927061,
+      "mae": 1.1691868978306035,
+      "delta_rmse_vs_persistence": -0.466942852097451,
+      "delta_ci_low": -0.6564070880535938,
+      "delta_ci_high": -0.23968711050316996,
+      "origins_beating_persistence": 6,
+      "n_origins": 8
+    },
     {
       "target": "DMI_mice",
       "model": "ridge_arx",
@@ -965,12 +1035,36 @@
       "target": "DMI_mice",
       "model": "random_forest",
       "n_forecasts": 96,
-      "rmse": 3.0638821634635,
-      "mae": 2.48859979303978,
-      "delta_rmse_vs_persistence": 1.029250392173343,
-      "delta_ci_low": 0.6557745410976527,
+      "rmse": 3.0638821634635005,
+      "mae": 2.4885997930397803,
+      "delta_rmse_vs_persistence": 1.0292503921733434,
+      "delta_ci_low": 0.655774541097654,
       "delta_ci_high": 1.3843816817723118,
       "origins_beating_persistence": 0,
+      "n_origins": 8
+    },
+    {
+      "target": "DMI_official_only",
+      "model": "ar1",
+      "n_forecasts": 96,
+      "rmse": 1.6373041670006527,
+      "mae": 1.1987524918369845,
+      "delta_rmse_vs_persistence": -0.5416460198696837,
+      "delta_ci_low": -0.8011936095839708,
+      "delta_ci_high": -0.2623801744220193,
+      "origins_beating_persistence": 7,
+      "n_origins": 8
+    },
+    {
+      "target": "DMI_official_only",
+      "model": "drift",
+      "n_forecasts": 96,
+      "rmse": 1.7748749823519587,
+      "mae": 1.3266356872292007,
+      "delta_rmse_vs_persistence": -0.40407520451837775,
+      "delta_ci_low": -0.6138676616853328,
+      "delta_ci_high": -0.13631435766462932,
+      "origins_beating_persistence": 6,
       "n_origins": 8
     },
     {
@@ -1073,11 +1167,11 @@
       "target": "DMI_official_only",
       "model": "random_forest",
       "n_forecasts": 96,
-      "rmse": 3.125575450864545,
-      "mae": 2.366686383385774,
-      "delta_rmse_vs_persistence": 0.9466252639942083,
-      "delta_ci_low": 0.27551408846484954,
-      "delta_ci_high": 1.5662680727367988,
+      "rmse": 3.125575450864547,
+      "mae": 2.366686383385776,
+      "delta_rmse_vs_persistence": 0.9466252639942105,
+      "delta_ci_low": 0.2755140884648518,
+      "delta_ci_high": 1.5662680727368015,
       "origins_beating_persistence": 0,
       "n_origins": 8
     }

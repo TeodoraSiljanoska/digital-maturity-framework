@@ -1,0 +1,29 @@
+{
+  "published": 2317,
+  "carried": 432,
+  "reconstructed": 200,
+  "constructed": 168,
+  "dmi_component_links": 1680,
+  "carried_forward": 353,
+  "carried_backward": 79,
+  "source_files": 48,
+  "triples": 6352,
+  "shacl_conforms": true,
+  "shacl_results": 0,
+  "shacl_s": 16.3,
+  "controls": {
+    "carried cell without its source": {
+      "detected": true,
+      "results": 2
+    },
+    "carried cell derived from a reconstructed cell": {
+      "detected": true,
+      "results": 2
+    },
+    "source file without its checksum": {
+      "detected": true,
+      "results": 1
+    }
+  },
+  "graph_triples": 43969
+}

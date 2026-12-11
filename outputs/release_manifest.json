@@ -1,0 +1,817 @@
+{
+ "code_version": "3.9.0",
+ "knowledge_layer_run_version": "3.3.0",
+ "created": "2026-11-23T23:43:02",
+ "doi": null,
+ "note": "doi is null until the release is archived in Zenodo",
+ "files": {
+  "code": [
+   {
+    "path": "run_pipeline.py",
+    "bytes": 657,
+    "sha256": "e72126a7daddaae74231120d5ed5fc104e76c7d2d0eb56555f4655c5809ac2bb",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "scripts/build_doctoral_project_ver02_docx.py",
+    "bytes": 132572,
+    "sha256": "2429bbc4e7ff740274bfaa97bfba93b638b06cbdd53ccfb68f3d5d39a9763bf5",
+    "modified": "2026-09-10T22:26:33"
+   },
+   {
+    "path": "scripts/build_methodology_results_discussion_docx.py",
+    "bytes": 64493,
+    "sha256": "46e88309e9fe001d29a4144cc40e098fa3f4d9ac3d02dde504f5e5c647746b77",
+    "modified": "2026-09-10T22:26:33"
+   },
+   {
+    "path": "scripts/build_official_snapshots.py",
+    "bytes": 21841,
+    "sha256": "0dfa9e2642a70258c211d969eb3075890c21637489fc71d9cb5aeb0f6983493d",
+    "modified": "2026-09-28T22:21:41"
+   },
+   {
+    "path": "scripts/build_powerbi_project.py",
+    "bytes": 1746,
+    "sha256": "f3ac1cc6031799fbdd67b42546c63672466ca2e11c8266af7bab7d138afdeda8",
+    "modified": "2026-10-09T11:01:20"
+   },
+   {
+    "path": "scripts/build_results_discussion_docx.py",
+    "bytes": 60227,
+    "sha256": "7ba296d39c4d5ed4b05791ebf8b2fc14f1694c757f4fa66fc9e6e4925d92510c",
+    "modified": "2026-09-10T22:26:33"
+   },
+   {
+    "path": "scripts/build_results_discussion_v1b_docx.py",
+    "bytes": 39842,
+    "sha256": "0d96ec686066c77abf5ae09559d0b557de0dbbb794c4459f50de37a2b277d7d8",
+    "modified": "2026-09-10T22:26:33"
+   },
+   {
+    "path": "scripts/build_snapshots_v3.py",
+    "bytes": 33487,
+    "sha256": "6d61a483ad59198d83d861c6d22682d014229a3fbe39302aca1ff2519b705112",
+    "modified": "2026-09-28T22:21:41"
+   },
+   {
+    "path": "scripts/classical_baselines.py",
+    "bytes": 4774,
+    "sha256": "f107d3527b95a9e30a80a7bf1e553ff9660fe76615f17c26a73cff3ff88f6da1",
+    "modified": "2026-11-23T21:50:11"
+   },
+   {
+    "path": "scripts/dataframe_baseline.py",
+    "bytes": 6898,
+    "sha256": "adaf5f009f6317366b547a1cba5d54c161f6c6b0fd263d9a7617edbcd98498d1",
+    "modified": "2026-11-17T17:44:48"
+   },
+   {
+    "path": "scripts/export_knowledge_figures.py",
+    "bytes": 17490,
+    "sha256": "2f5c697f847083d59432289f10195da067712cb9a1fb89848202b85abae542ce",
+    "modified": "2026-11-15T22:15:49"
+   },
+   {
+    "path": "scripts/export_preprocessing_evidence.py",
+    "bytes": 30231,
+    "sha256": "1af084bccb4d8c0f0b1b33466771cd41ba511986d15239376d443397e9b5ea65",
+    "modified": "2026-10-04T19:08:44"
+   },
+   {
+    "path": "scripts/extend_panel_to_2025.py",
+    "bytes": 6528,
+    "sha256": "bad0d14665e90d49e5555e0eb7da2dfc8853383b1b75855132bc8d6de10402a9",
+    "modified": "2026-09-28T22:21:41"
+   },
+   {
+    "path": "scripts/fault_diagnostics.py",
+    "bytes": 5383,
+    "sha256": "6bf3ed4699463fc2195d349ee1fa738d9df0fabf34241732d0652c1dd117c113",
+    "modified": "2026-11-17T10:55:59"
+   },
+   {
+    "path": "scripts/independent_record_check.py",
+    "bytes": 10643,
+    "sha256": "d4ff07f18c7eca623381017e915267261b2ab1157713f32df2acaec97390d66c",
+    "modified": "2026-11-23T20:51:05"
+   },
+   {
+    "path": "scripts/integrity_on_faults.py",
+    "bytes": 2432,
+    "sha256": "7741b44ec7a41626bd2455a9853c3557d7560697cac4b9f3ba9d80b41fe45964",
+    "modified": "2026-11-17T19:04:31"
+   },
+   {
+    "path": "scripts/lineage_layer.py",
+    "bytes": 10847,
+    "sha256": "a4ccd72ef9a59a04a691629170371227802057c6e4064d65f3a4e64ac4912b51",
+    "modified": "2026-11-23T21:48:06"
+   },
+   {
+    "path": "scripts/multiplicity_check.py",
+    "bytes": 3225,
+    "sha256": "3cfd67179039f13c3e019a36a4201cc5f0ac31e00633820fe4682e60652cc5e5",
+    "modified": "2026-10-13T12:24:10"
+   },
+   {
+    "path": "scripts/point_in_time_check.py",
+    "bytes": 7327,
+    "sha256": "b0be66687ffcd540a9023249ade53339501fc753211a7fe7f2d932e65e7a355e",
+    "modified": "2026-11-23T20:44:20"
+   },
+   {
+    "path": "scripts/provenance_completeness.py",
+    "bytes": 5506,
+    "sha256": "5775bc292b2a6168c285fc59758776d4bcb2e482dd77ecf6f3246e90f1ef0d5a",
+    "modified": "2026-11-17T11:52:50"
+   },
+   {
+    "path": "scripts/reconstruction_backcast_check.py",
+    "bytes": 8109,
+    "sha256": "0a1615ede254f3a06e2209d5ad5f06791e9621b64dbff378b2e781c57057aff4",
+    "modified": "2026-11-11T17:29:56"
+   },
+   {
+    "path": "scripts/release_manifest.py",
+    "bytes": 4168,
+    "sha256": "0564a0bef7b63f8fa08aa1f9438efa134a3a4f9f92b7c0950ff03be664a8d5b2",
+    "modified": "2026-11-23T21:52:02"
+   },
+   {
+    "path": "scripts/review_evidence.py",
+    "bytes": 7229,
+    "sha256": "99eb2f80f124ef3e089f6074374dd0459036732953d58a133ec05c08872b6350",
+    "modified": "2026-11-17T10:57:15"
+   },
+   {
+    "path": "scripts/robustness_checks.py",
+    "bytes": 17705,
+    "sha256": "34fa1c0ede09dd563ce47aa7493f7f927cbcf325917cbf71b48d9beab02aecfd",
+    "modified": "2026-11-16T10:52:27"
+   },
+   {
+    "path": "scripts/run_fault_injection.py",
+    "bytes": 1028,
+    "sha256": "f86314fc50d351f0a2694b753e8847de9d4ed222f5e39e5fae989def1d0f9737",
+    "modified": "2026-10-08T22:41:52"
+   },
+   {
+    "path": "scripts/run_knowledge_layer.py",
+    "bytes": 7722,
+    "sha256": "4f68791420c45e894c86677111e4661d65868a7f32dc685f446295b0a674ce0a",
+    "modified": "2026-11-15T22:14:26"
+   },
+   {
+    "path": "scripts/run_track.py",
+    "bytes": 9696,
+    "sha256": "b8939a37f7b15ddb2a0b2ac462e9665665b30021bdc3dacd620ff1e5a0907dff",
+    "modified": "2026-09-28T22:21:41"
+   },
+   {
+    "path": "scripts/run_v1b_track.py",
+    "bytes": 7162,
+    "sha256": "e0e2f25fb896207457b5db446d2e3bd08d6e162ec82420d9f57905ac0802a486",
+    "modified": "2026-09-10T22:26:33"
+   },
+   {
+    "path": "scripts/scalability_check.py",
+    "bytes": 3968,
+    "sha256": "29980e468e51a645a02a4ca51d3ad5d140203dced06c9b79d617894960bd7569",
+    "modified": "2026-11-11T17:41:52"
+   },
+   {
+    "path": "scripts/synthetic_scalability_check.py",
+    "bytes": 9269,
+    "sha256": "b268533910fa1196c12879e56495ddbf3615d58453751c47eb0752e8d57c40f6",
+    "modified": "2026-11-23T22:12:37"
+   },
+   {
+    "path": "scripts/temporal_invariance_check.py",
+    "bytes": 8784,
+    "sha256": "9396bf776cf9efd76bfd104ea6287c7da45260597142fcee384d1d7158b19e6e",
+    "modified": "2026-11-23T20:47:43"
+   },
+   {
+    "path": "src/knowledge_layer/__init__.py",
+    "bytes": 151,
+    "sha256": "74d4fc6a927e024f5d79a850ef26da153f21b59609b6f39d69c678455380890b",
+    "modified": "2026-10-08T22:08:54"
+   },
+   {
+    "path": "src/knowledge_layer/association.py",
+    "bytes": 6172,
+    "sha256": "95112826a81da8656c943124bf9a788811878a4b1862e421a92549f00f415f60",
+    "modified": "2026-10-08T22:11:50"
+   },
+   {
+    "path": "src/knowledge_layer/context.py",
+    "bytes": 7633,
+    "sha256": "e6f09e925396015dd71aa57b76ad3ebba57b66903f9a914dfbc02b4fd8a54608",
+    "modified": "2026-10-08T22:08:54"
+   },
+   {
+    "path": "src/knowledge_layer/cq.py",
+    "bytes": 10555,
+    "sha256": "6f6008c600997ed39c95616f7cb3d46e9f559c23f5e8a0397740bbe47c2fcfe1",
+    "modified": "2026-10-08T22:19:50"
+   },
+   {
+    "path": "src/knowledge_layer/graph.py",
+    "bytes": 27206,
+    "sha256": "f1caaea5311fd80c045a01a37a9a92c90bfb592480279ec8405fea1e3c9380b3",
+    "modified": "2026-11-15T22:14:26"
+   },
+   {
+    "path": "src/knowledge_layer/metadata.py",
+    "bytes": 4645,
+    "sha256": "5da76128cf44c09e5b00a0acc2daa890cf1b24f2eddc642ded96bb1a227a5f73",
+    "modified": "2026-10-08T22:21:30"
+   },
+   {
+    "path": "src/knowledge_layer/OwlMetrics.java",
+    "bytes": 2683,
+    "sha256": "8a7ab73a3b44cc2aaad4ec6ded2365851608f8300579373becb5514658c574b9",
+    "modified": "2026-11-15T22:14:26"
+   },
+   {
+    "path": "src/knowledge_layer/powerbi.py",
+    "bytes": 29381,
+    "sha256": "068485f520f4eead62e49fc7ee29a62d3037236632049026f43616914c9a75d5",
+    "modified": "2026-10-09T11:01:02"
+   },
+   {
+    "path": "src/knowledge_layer/timeseries.py",
+    "bytes": 15286,
+    "sha256": "3a9f1aa6ba45077c27643cb75ff664106b3d6327d0b4f164e227d23381679826",
+    "modified": "2026-11-15T22:13:54"
+   },
+   {
+    "path": "src/knowledge_layer/validate.py",
+    "bytes": 9284,
+    "sha256": "5e0f5300b97fe92f0b9d30e4819fd424a206b31ef51f12a501212fdebdd3cea4",
+    "modified": "2026-11-15T22:14:26"
+   }
+  ],
+  "configuration": [
+   {
+    "path": "config/context_indicators.yaml",
+    "bytes": 2460,
+    "sha256": "693d5e3adf586276dd7965949c8abb57dfd0d2990c446e1bab842bce9c4bd9d5",
+    "modified": "2026-10-08T22:08:28"
+   },
+   {
+    "path": "config/convergence.yaml",
+    "bytes": 201,
+    "sha256": "7f8b687916173028062944584ec42da9b6c7170d775dc8f51e11cccca30de279",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "config/countries.yaml",
+    "bytes": 1993,
+    "sha256": "0abf217f5ab923190d3eb85e481773f209537838e4765c3ba3a07ba751ffc736",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "config/dashboard.yaml",
+    "bytes": 214,
+    "sha256": "835948ce6980028f510bfa2a8438f2ac3f58d586aeb74365b1fd18966c6cf561",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "config/econometrics.yaml",
+    "bytes": 425,
+    "sha256": "efbdb81ceeb6ca3bd19bddf33c9636038db83d36ccdbf6cbf6eefaf54c5b3781",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "config/editions.yaml",
+    "bytes": 3060,
+    "sha256": "d062e0306b226cba3d9f9fabd9ccd4880391d60721e7eef8e3ecaaca929b7162",
+    "modified": "2026-09-28T22:21:41"
+   },
+   {
+    "path": "config/imputation.yaml",
+    "bytes": 2621,
+    "sha256": "70b0794357bcb2d1a434c60a4ab4e59484a77a750efbd3bbd7b30f1c62b5902a",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "config/index.yaml",
+    "bytes": 587,
+    "sha256": "6bc0a259289ec74f150dd634426ada135af4e1ea8a7b07c9cc2cf0a613f82e3d",
+    "modified": "2026-09-10T22:25:44"
+   },
+   {
+    "path": "config/indicators.yaml",
+    "bytes": 9240,
+    "sha256": "6cdf90d6c25225a84f93e2e610015f26ff375139a877d6b08609baf508103f06",
+    "modified": "2026-09-28T22:21:41"
+   },
+   {
+    "path": "config/machine_learning.yaml",
+    "bytes": 491,
+    "sha256": "e8f09c5c4f745ffca9e9d97a1463413ba1f3ad246071abb50685c558893e6ce7",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "config/preprocessing.yaml",
+    "bytes": 1515,
+    "sha256": "e1264a22507d1cbf27582520a932a3461e1120ae8b28ae5f31cebe988b799932",
+    "modified": "2026-09-28T22:21:41"
+   },
+   {
+    "path": "config/research.yaml",
+    "bytes": 2204,
+    "sha256": "0978f73adba46c44a146ac85991b776853ecd78e06e178b641f8a4937eb261b7",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "config/sources.yaml",
+    "bytes": 1229,
+    "sha256": "101c37b8d04c158e1ce45c8bcafecd491d2224b516f6273eb4a01b4dcc8b351b",
+    "modified": "2026-09-28T22:21:41"
+   },
+   {
+    "path": "config/vda_views.yaml",
+    "bytes": 1769,
+    "sha256": "3b9eca52e32509db560f264122ec44554448254b45ee3b790e61071aa5fa4ecb",
+    "modified": "2026-10-08T22:16:11"
+   },
+   {
+    "path": "config/visualization.yaml",
+    "bytes": 257,
+    "sha256": "194ea487e538453fcae32c6e1fa92ed2c1f7dd1e657162a7896666537a26d40f",
+    "modified": "2026-09-10T22:25:43"
+   },
+   {
+    "path": "config/xai.yaml",
+    "bytes": 206,
+    "sha256": "1e5b4dc778f42081c34a184d44b8a8529861855518f66cc4d15d69bc3835cc32",
+    "modified": "2026-09-10T22:25:43"
+   }
+  ],
+  "ontology_and_shapes": [
+   {
+    "path": "ontology/dmi-framework-ext.ttl",
+    "bytes": 21062,
+    "sha256": "107d75ea28cc406a19c175a944157c92e86e9190033968070fdb9a5872f125b9",
+    "modified": "2026-10-08T22:36:27"
+   },
+   {
+    "path": "ontology/dmi-framework.ttl",
+    "bytes": 12783,
+    "sha256": "e13553232a037e1464662aa48faf70969b01e8b678aa1a51530af3e62fb79442",
+    "modified": "2026-09-10T22:26:28"
+   },
+   {
+    "path": "ontology/dmi-qb-structure.ttl",
+    "bytes": 1074,
+    "sha256": "7f1994c024cda0a38a278590edcc8ce28ecaa59a0dd5bce78b50e20dabdd9c61",
+    "modified": "2026-11-16T21:00:45"
+   },
+   {
+    "path": "ontology/shapes/dmi-lineage-shapes.ttl",
+    "bytes": 3424,
+    "sha256": "51a91076de68f657309b666c0f7339374630f408de20bc6ddc3d055984aea0f7",
+    "modified": "2026-11-23T21:48:06"
+   },
+   {
+    "path": "ontology/shapes/dmi-shapes.ttl",
+    "bytes": 7540,
+    "sha256": "143d4f3bcf746df4acad552d791f55830d01e67aad11c0d9658ea8e2ef2368e6",
+    "modified": "2026-10-08T22:18:54"
+   }
+  ],
+  "knowledge_graph": [
+   {
+    "path": "outputs/knowledge_layer/metadata/dataset.jsonld",
+    "bytes": 9160,
+    "sha256": "6c4bafa2cf8b9902dbe8e147e1d8f1e49b27543d6614663b2833fd9912cad42e",
+    "modified": "2026-11-16T10:41:21"
+   },
+   {
+    "path": "outputs/knowledge_layer/ontology/cells.csv",
+    "bytes": 276196,
+    "sha256": "7f07e30243cf6a0e4a1809aac59a4c17ec52166c63fad5d2a15fbc4f29b3770d",
+    "modified": "2026-11-16T10:38:08"
+   },
+   {
+    "path": "outputs/knowledge_layer/ontology/dmi-kg.owl",
+    "bytes": 3896548,
+    "sha256": "f875ec6f218d16f5ce84055f32b3e7c2a2fd58da6b309a8239c95de16b8bd1a6",
+    "modified": "2026-11-16T10:38:08"
+   },
+   {
+    "path": "outputs/knowledge_layer/ontology/dmi-kg.ttl",
+    "bytes": 1621648,
+    "sha256": "a5b14a8b944813f45f28489ab6f10e9a04c50c168c320c26163fa8e222604d59",
+    "modified": "2026-11-16T10:38:07"
+   },
+   {
+    "path": "outputs/knowledge_layer/ontology/owl_metrics.json",
+    "bytes": 548,
+    "sha256": "89ff929331c90be8bed883c5d6071de4a029181ca94d0657b73e500c907f15ca",
+    "modified": "2026-11-16T10:38:11"
+   }
+  ],
+  "powerbi_project": [
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/dim_country.csv",
+    "bytes": 1420,
+    "sha256": "17677d83c2717903f38d4a6f33c56e5af98dcd94fd7c9a7a07b208e4bcc5b2fe",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/dim_indicator.csv",
+    "bytes": 4181,
+    "sha256": "4573a55138c471cb8d5a8274451c941619cea4c231b9e61901641cb0efa0e255",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/dim_provenance.csv",
+    "bytes": 291,
+    "sha256": "e5d0cd294d89a30ae01b907056555009f4573727fcf3f69df0ac82bd0ecaed7a",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/dim_source.csv",
+    "bytes": 771,
+    "sha256": "0b6e68672874561eb834ac5823512dfaac8c0d87b2a404aeb09b21416ec41c37",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/dim_year.csv",
+    "bytes": 90,
+    "sha256": "f67ab7b1c13e720193117f33ac9d68936f72cc5df08050f0669483f2109e0748",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/fact_cell.csv",
+    "bytes": 429570,
+    "sha256": "f0a5cd4cfacc914f773d6e572b19c4159912eeb7e0e4a2e36bc7fe0a115faf3a",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/fact_dmi.csv",
+    "bytes": 26052,
+    "sha256": "ce18f9081adf83bb54051612cfb9f6a150a33328a8bfe590bd03cdbae0960011",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/fact_estimate.csv",
+    "bytes": 3297,
+    "sha256": "8f5172c31576cb779903637f6f74638cf17c15ed96389cf1f2426bb7fb6f3806",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/fact_forecast.csv",
+    "bytes": 3817,
+    "sha256": "e2c755cd337be35413576c6bd2c68c3f56a9bb34a52fa888b634dfb205133118",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/fact_series.csv",
+    "bytes": 11895,
+    "sha256": "507bae9fd75832083b104315428c0fe2a1c9667bb21124458597eeb2a90f8ee4",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/data/fact_shap.csv",
+    "bytes": 302,
+    "sha256": "6206b03ebda246f40f681132520acd7a9da660d89ebce0026fe111d99f9db5b3",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/DMI_VDA.pbip",
+    "bytes": 286,
+    "sha256": "a6f5625ad541a60b7cb047d7431b13e77d96196864be136e96bc43e960be6abd",
+    "modified": "2026-11-16T10:48:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/project_summary.json",
+    "bytes": 363,
+    "sha256": "78a2e1dcc7fd13f5b89cf7cad63b2de9ea3e7068a66d9653361b8e3dfae52141",
+    "modified": "2026-11-16T10:48:57"
+   }
+  ],
+  "validation_reports": [
+   {
+    "path": "ontology/shapes/dmi-lineage-shapes.ttl",
+    "bytes": 3424,
+    "sha256": "51a91076de68f657309b666c0f7339374630f408de20bc6ddc3d055984aea0f7",
+    "modified": "2026-11-23T21:48:06"
+   },
+   {
+    "path": "outputs/knowledge_layer/count_reconciliation.json",
+    "bytes": 167,
+    "sha256": "826ec7c3411fc0446a66a548cb4eaf2a66c8c42216a1b263131663ab45d2c8c8",
+    "modified": "2026-11-17T10:58:52"
+   },
+   {
+    "path": "outputs/knowledge_layer/cq_latency.csv",
+    "bytes": 1721,
+    "sha256": "1cdfaefb9e092fba99514c4ca2d06b78f186101efb6fd4eeff320cf6dae87082",
+    "modified": "2026-11-17T10:58:52"
+   },
+   {
+    "path": "outputs/knowledge_layer/dataframe_baseline.csv",
+    "bytes": 1013,
+    "sha256": "0da4214798f7d15d5e14499e967f9fa867681807d3f8ab946a330176fb4a1008",
+    "modified": "2026-11-17T17:44:51"
+   },
+   {
+    "path": "outputs/knowledge_layer/fault_diagnostics.csv",
+    "bytes": 2761,
+    "sha256": "8be37779e628e6e9b80d85522c0da56b2933f8c8bd955eaf519b9623f9aa5955",
+    "modified": "2026-11-17T11:32:18"
+   },
+   {
+    "path": "outputs/knowledge_layer/fault_diagnostics_summary.csv",
+    "bytes": 1544,
+    "sha256": "9c49d3a516f37fd563eaf1b47c3131ddadca2e95399ba36e37d2a442bbf9c6fd",
+    "modified": "2026-11-17T11:32:18"
+   },
+   {
+    "path": "outputs/knowledge_layer/fault_injection.csv",
+    "bytes": 775,
+    "sha256": "6786af79b5c75e3bd07917f5bfc9ab909fb896336dc150eef5ca7f3906e9ca4d",
+    "modified": "2026-11-16T21:50:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/independent_record_check.csv",
+    "bytes": 384037,
+    "sha256": "ba625cfa3544c06c2e37ba0a01070e19a70a543468e70dcdc20cec52682f8e38",
+    "modified": "2026-11-23T20:51:13"
+   },
+   {
+    "path": "outputs/knowledge_layer/independent_record_summary.csv",
+    "bytes": 1459,
+    "sha256": "2eef33af5ed08ed11f6676820c42d9b97e5798f2fffc6c0899b50d1f962332bb",
+    "modified": "2026-11-23T20:51:13"
+   },
+   {
+    "path": "outputs/knowledge_layer/integrity_on_faults.csv",
+    "bytes": 666,
+    "sha256": "014600942396559179e644236bc83dfee1dea856c97c8a50e7d20ca84a0b2d79",
+    "modified": "2026-11-17T19:07:37"
+   },
+   {
+    "path": "outputs/knowledge_layer/knowledge_layer_summary.json",
+    "bytes": 28180,
+    "sha256": "b2c5355d885b26019c26c4f812d75b2f2c05d756a217697e54f76bc29418fc32",
+    "modified": "2026-11-16T10:41:21"
+   },
+   {
+    "path": "outputs/knowledge_layer/lineage_summary.json",
+    "bytes": 641,
+    "sha256": "2a09a736536d7e5be0e0230cafa0bb05c717f214e2526a7f6a28d22925c07cf7",
+    "modified": "2026-11-23T21:49:21"
+   },
+   {
+    "path": "outputs/knowledge_layer/ontology/dmi-lineage.ttl",
+    "bytes": 339196,
+    "sha256": "d2802f807534b691f1a2977d855d6e0b4303a96fcd39b7ea65a76a7bf3c4f134",
+    "modified": "2026-11-23T21:48:12"
+   },
+   {
+    "path": "outputs/knowledge_layer/provenance_completeness.csv",
+    "bytes": 1713,
+    "sha256": "5af68a8a48a079602f453139dc75e28f022fc65e64245fb5b0be8fba18a56aae",
+    "modified": "2026-11-17T11:52:53"
+   },
+   {
+    "path": "outputs/knowledge_layer/provenance_coverage.csv",
+    "bytes": 272,
+    "sha256": "7cbbb43efd88f7cc8e39c2c528af67d5c2bdaab40c379644bc35b3af550acade",
+    "modified": "2026-11-17T10:58:52"
+   },
+   {
+    "path": "outputs/knowledge_layer/scalability.csv",
+    "bytes": 366,
+    "sha256": "0c4af2d1ed9c392bae5a0ad3057d6a8b3f225cd3f14b078f6732dfc221cfaa29",
+    "modified": "2026-11-16T21:59:59"
+   },
+   {
+    "path": "outputs/knowledge_layer/scalability_summary.json",
+    "bytes": 288,
+    "sha256": "58a132e4513f7906147d0232f4108ee56dcfcde5ba0fef0e12d389d34b616c5a",
+    "modified": "2026-11-16T21:59:59"
+   },
+   {
+    "path": "outputs/knowledge_layer/shacl_constraints.csv",
+    "bytes": 6706,
+    "sha256": "7532b3b3d94487544f6cc375eda0a4505fcdf0b5b4e5eff44dfc05fff1211795",
+    "modified": "2026-11-17T10:58:52"
+   },
+   {
+    "path": "outputs/knowledge_layer/synthetic_scalability.csv",
+    "bytes": 617,
+    "sha256": "e2def1d897ca325c9e84e1f18f19d15e0e58efac9ac79361d92069140eacc135",
+    "modified": "2026-11-23T23:42:01"
+   },
+   {
+    "path": "outputs/knowledge_layer/synthetic_scalability_summary.json",
+    "bytes": 289,
+    "sha256": "7021f9136897823da3547900b0c65bab2db27864556468c50ca6b4f5359bd4ba",
+    "modified": "2026-11-23T23:42:01"
+   }
+  ],
+  "figures": [
+   {
+    "path": "outputs/knowledge_layer/figures/fig1_architecture.png",
+    "bytes": 461488,
+    "sha256": "11e9700b54c676cc3dd753590468d3aa2c2aa5ccf9739af9f158376eaaedc09e",
+    "modified": "2026-10-13T12:26:52"
+   },
+   {
+    "path": "outputs/knowledge_layer/figures/fig2_provenance_raster.png",
+    "bytes": 530838,
+    "sha256": "c4c7e78792c097b2ece1d3094298fc52a1bf81a3a383ecc3e0fa4e6f59e781ee",
+    "modified": "2026-10-13T12:26:56"
+   },
+   {
+    "path": "outputs/knowledge_layer/figures/fig3_ontology.png",
+    "bytes": 500760,
+    "sha256": "5749ee0adf92326ebb16ca011c492629c730dd6a4d53decaf06d1e6db0ef6744",
+    "modified": "2026-10-13T12:26:57"
+   },
+   {
+    "path": "outputs/knowledge_layer/figures/fig4_protege.png",
+    "bytes": 1253208,
+    "sha256": "906bded073bf715bb542fa76d92a3bae5bbf40e3911533b31c2d1f2a771455bc",
+    "modified": "2026-10-13T12:27:00"
+   },
+   {
+    "path": "outputs/knowledge_layer/figures/fig5_rolling_origin.png",
+    "bytes": 626315,
+    "sha256": "816e26c54fff5007b0a8129d8bb273408fa8af7a8dc691b1b0d38c978db4cfc8",
+    "modified": "2026-11-16T21:14:50"
+   },
+   {
+    "path": "outputs/knowledge_layer/figures/fig6_context.png",
+    "bytes": 456496,
+    "sha256": "90d2ce52c2032cd631c4f54602f7ddbb691efb3f6e78d9b7600824c2043c4544",
+    "modified": "2026-10-13T12:27:02"
+   },
+   {
+    "path": "outputs/knowledge_layer/figures/fig7_powerbi_monitoring_provenance.png",
+    "bytes": 1437386,
+    "sha256": "64c291f2f55f32d82b5fea702e4a66946928ccb8edb6d89a153272f1298f7ecd",
+    "modified": "2026-11-17T17:43:23"
+   },
+   {
+    "path": "outputs/knowledge_layer/figures/fig8_powerbi_context_models.png",
+    "bytes": 870168,
+    "sha256": "639f42ed69fe4b59388b8343d9c5d9ef2b774b82664cff8420bbdba530063461",
+    "modified": "2026-11-17T17:43:28"
+   },
+   {
+    "path": "outputs/knowledge_layer/ontology/screenshots/protege_cell_SE_X5_MKD_2016.png",
+    "bytes": 587776,
+    "sha256": "236a3b65bfd8baaccc333ddadc29661d04dcf07e5f2c45fa0d18c10b6d260c5c",
+    "modified": "2026-10-08T23:37:17"
+   },
+   {
+    "path": "outputs/knowledge_layer/ontology/screenshots/protege_composite_component_inferred.png",
+    "bytes": 441541,
+    "sha256": "5d6d24f8d9fc7e955df61cb53e5dd2b95a4ccfa10db6c5eb8a23b70d1699f890",
+    "modified": "2026-10-08T23:34:42"
+   },
+   {
+    "path": "outputs/knowledge_layer/ontology/screenshots/protege_metrics.png",
+    "bytes": 413305,
+    "sha256": "7436cd003c858df1e27e263fdb1ae70382bc102e3606a3584c93ab49362497d5",
+    "modified": "2026-10-08T23:31:22"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/screenshots/page1_monitoring_balkan.png",
+    "bytes": 51325,
+    "sha256": "6daf45fca8389cbfb2c075986cc7d07c80dc8c4a870178a7cb910dd168c6f4a4",
+    "modified": "2026-10-08T23:11:14"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/screenshots/page2_provenance.png",
+    "bytes": 104521,
+    "sha256": "a60747cdb9f1e60d4680bcef2a4e719240ca6bc4f348830771cd5c8c5ea8cd9b",
+    "modified": "2026-10-08T23:11:14"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/screenshots/page3_context_Z2.png",
+    "bytes": 90187,
+    "sha256": "c212e48f7f55494f24c009278730d58aa6dd74829c3a43515fa8f4f4f9473597",
+    "modified": "2026-11-17T17:41:40"
+   },
+   {
+    "path": "outputs/knowledge_layer/powerbi/screenshots/page4_models.png",
+    "bytes": 86913,
+    "sha256": "6daaaa4b828ac0e18efc95b1d67faf3b76360bd7b69e74fa759c754c9aa138b4",
+    "modified": "2026-11-17T17:41:53"
+   }
+  ],
+  "evaluation_reports": [
+   {
+    "path": "outputs/knowledge_layer/association/context_association.csv",
+    "bytes": 1172,
+    "sha256": "3096f463d7417212a0953218f1820d87bbb6340bb44f9a5d01a7c0b2db14c8cd",
+    "modified": "2026-11-16T10:38:04"
+   },
+   {
+    "path": "outputs/knowledge_layer/association/context_small_cluster.csv",
+    "bytes": 1566,
+    "sha256": "abc8add765ffd8ef17b4d1718805c4f0434c17aee9754c75e83db21caa1d5a3d",
+    "modified": "2026-11-16T21:12:02"
+   },
+   {
+    "path": "outputs/knowledge_layer/association/dmi_plus.csv",
+    "bytes": 25164,
+    "sha256": "dc6cafbd27ebc53a0bb7405533a35ae880e9f767b91d873e7fd63d497d947f20",
+    "modified": "2026-11-16T10:38:04"
+   },
+   {
+    "path": "outputs/knowledge_layer/multiplicity.csv",
+    "bytes": 2508,
+    "sha256": "bd3d5d97a61ccdd75cb7fb46f13a5e321d49d33aa11d3e0a30b631413978dd6c",
+    "modified": "2026-11-16T21:11:32"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/classical_baselines.csv",
+    "bytes": 2397,
+    "sha256": "d399fa9439d51b9475183b4a682fd5ec2d0ed9257e40f4b46cc65340909eaecb",
+    "modified": "2026-11-23T21:50:30"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/classical_baselines_predictions.csv",
+    "bytes": 44004,
+    "sha256": "ce42d506aae7f9721c8c464f6fb4464c0ef62290ec2182ee38a24098aa09eb94",
+    "modified": "2026-11-23T21:50:28"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/core_coverage_by_year.csv",
+    "bytes": 509,
+    "sha256": "1e98dd7bd67524071a0d8d200636ece0f193302cef4bf2f1f094a6b8da731e87",
+    "modified": "2026-11-16T10:37:08"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/core_series.csv",
+    "bytes": 6894,
+    "sha256": "2d5c39abac365aee6eed9cfd631e1ae9b330e4f2b345fd24c38066aa16a45b9f",
+    "modified": "2026-11-16T10:37:08"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/point_in_time.csv",
+    "bytes": 3600,
+    "sha256": "003ea3145afd110367b4ae1d0708dee011b17db10727246239571fc59fb5064c",
+    "modified": "2026-11-17T10:57:52"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/point_in_time_predictions.csv",
+    "bytes": 23280,
+    "sha256": "d5c0e9727a68679a49b468fc7ae46e44374fbeb99533732bf4fc1c0635229b9d",
+    "modified": "2026-11-17T10:57:51"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/rolling_origin_predictions.csv",
+    "bytes": 42689,
+    "sha256": "86ab498e160c09a58e8df5b255115df3bdea57d9a036e3dd3cf3bbd884e63227",
+    "modified": "2026-11-16T10:38:00"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/rolling_origin_reference_predictions.csv",
+    "bytes": 33687,
+    "sha256": "bc81914ba2d0682874bd4ef74d00ec45609080f78275114f248333122584cfa9",
+    "modified": "2026-11-16T10:38:00"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/rolling_origin_robustness.csv",
+    "bytes": 16723,
+    "sha256": "ae8ae4daed876a477ef72a7329a19cb35d431f45abee83cb9e8559e8f0056ca4",
+    "modified": "2026-11-16T21:14:43"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/rolling_origin_scores.csv",
+    "bytes": 2804,
+    "sha256": "9ef465814ac7af9189515cb119e08d07c8a1c932860a8750d97c94bb0bcdf746",
+    "modified": "2026-11-16T10:38:04"
+   },
+   {
+    "path": "outputs/knowledge_layer/timeseries/temporal_invariance.csv",
+    "bytes": 6112,
+    "sha256": "a0f79efe65a9414f791f98c4f687a9efcb62889f0a72d2cbf4c4cff11bed0d29",
+    "modified": "2026-11-23T20:49:14"
+   },
+   {
+    "path": "results/imputation/backcast_validation.csv",
+    "bytes": 7161,
+    "sha256": "a35ee17cc9625310f37378b521bda5307e66aa99cb714858bfd05ee2b400fb86",
+    "modified": "2026-11-11T17:31:32"
+   },
+   {
+    "path": "results/imputation/backcast_validation_summary.json",
+    "bytes": 2067,
+    "sha256": "12627f62bee0737bb43f91ecc90a320853dcf07fdf62eb2d471e253b68955db5",
+    "modified": "2026-11-11T17:31:32"
+   }
+  ]
+ }
+}

@@ -6,12 +6,16 @@
 * RDF Data Cube integrity constraints (selected IC queries of the W3C spec).
 * Fault injection: ten known faults are planted in copies of the graph and
   each copy is checked by both the reasoner and the SHACL engine.
+* Ontology metrics: axiom and entity counts read with the OWL API that is
+  bundled with HermiT (the counts of the "Ontology metrics" view of Protégé).
 """
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
+import subprocess
 import tempfile
 import time
 from pathlib import Path
@@ -56,6 +60,28 @@ def hermit(owl_path: Path) -> Dict[str, Any]:
             cls = world[str(DMI[name])]
             counts[name] = len(list(cls.instances())) if cls is not None else -1
     return {"consistent": consistent, "error": err, "load_s": round(t_load, 2), "reason_s": round(t_reason, 2), "inferred_counts": counts}
+
+
+def owl_metrics(owl_path: Path) -> Dict[str, Any]:
+    """Axiom and entity counts of an OWL file, as the OWL API counts them.
+
+    ``OwlMetrics.java`` is run in source-file mode against the OWL API classes
+    inside Owlready2's HermiT.jar, so a JDK 11 or later is needed; with a
+    runtime-only Java the result says so instead of stopping the run. For the
+    graph of v3.1.0 the counts are identical to those shown by Protégé 5.6.9.
+    """
+    import owlready2
+
+    jar = Path(owlready2.__file__).parent / "hermit" / "HermiT.jar"
+    src = Path(__file__).with_name("OwlMetrics.java")
+    try:
+        res = subprocess.run([JAVA, "-cp", str(jar), str(src), str(owl_path)], capture_output=True, text=True, timeout=900)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"available": False, "error": str(exc)[:300]}
+    lines = [ln for ln in res.stdout.splitlines() if ln.startswith("{")]
+    if res.returncode != 0 or not lines:
+        return {"available": False, "error": (res.stderr or res.stdout)[-300:]}
+    return {"available": True, **json.loads(lines[-1])}
 
 
 def shacl(data: Graph, shapes_path: Path) -> Dict[str, Any]:

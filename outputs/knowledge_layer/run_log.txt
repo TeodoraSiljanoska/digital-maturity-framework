@@ -1,5 +1,5 @@
 {
- "version": "3.1.0",
+ "version": "3.3.0",
  "context": {
   "n_values": 814,
   "provenance": {
@@ -33,17 +33,38 @@
    }
   }
  },
+ "owl_metrics": {
+  "available": true,
+  "axioms": 43734,
+  "logical_axioms": 39735,
+  "declarations": 3693,
+  "classes": 65,
+  "object_properties": 38,
+  "data_properties": 37,
+  "individuals": 3580,
+  "annotation_properties": 10,
+  "subclass_of": 53,
+  "equivalent_classes": 12,
+  "disjoint_classes": 7,
+  "functional_object_properties": 12,
+  "functional_data_properties": 22,
+  "sub_property_chains": 2,
+  "class_assertions": 3612,
+  "object_property_assertions": 22908,
+  "data_property_assertions": 12983,
+  "annotation_assertions": 306
+ },
  "graph": {
-  "triples": 43919,
+  "triples": 43969,
   "tbox_triples": 830,
   "classes": 78,
   "object_properties": 38,
   "datatype_properties": 37,
-  "individuals": 3541,
+  "individuals": 3547,
   "score_entries": 3117,
   "time_series": 228,
   "estimates": 30,
-  "forecast_scores": 18,
+  "forecast_scores": 22,
   "dispersion_readings": 14,
   "explanations": 12,
   "analytic_views": 4,
@@ -65,7 +86,7 @@
    "score_entries": 3117,
    "series": 228,
    "estimates": 30,
-   "forecast_scores": 18,
+   "forecast_scores": 22,
    "dispersion_readings": 14,
    "explanations": 12,
    "shap_model": "ridge",
@@ -75,8 +96,8 @@
  "hermit": {
   "consistent": true,
   "error": null,
-  "load_s": 0.6,
-  "reason_s": 20.07,
+  "load_s": 0.63,
+  "reason_s": 18.62,
   "inferred_counts": {
    "OfficialEntry": 2317,
    "CarriedEntry": 432,
@@ -122,37 +143,37 @@
   "conforms": true,
   "n_results": 0,
   "by_component": {},
-  "seconds": 190.38,
+  "seconds": 163.49,
   "text": ""
  },
  "qb_integrity": {
   "IC-1 unique data set": {
    "violated": false,
-   "ms": 13.0
+   "ms": 11.9
   },
   "IC-2 unique DSD": {
    "violated": false,
-   "ms": 13.0
+   "ms": 10.5
   },
   "IC-3 DSD includes measure": {
    "violated": false,
-   "ms": 6.2
+   "ms": 6.4
   },
   "IC-4 dimensions have range": {
    "violated": false,
-   "ms": 7.2
+   "ms": 5.8
   },
   "IC-11 all dimensions required": {
    "violated": false,
-   "ms": 1671.8
+   "ms": 2011.5
   },
   "IC-12 no duplicate observations": {
    "violated": false,
-   "ms": 1151.0
+   "ms": 1315.2
   },
   "IC-14 all measures present": {
    "violated": false,
-   "ms": 697.3
+   "ms": 812.3
   }
  },
  "competency_questions": {
@@ -160,7 +181,7 @@
    "question": "By which collection method is each indicator obtained?",
    "passed": true,
    "n_rows": 19,
-   "ms": 17.8,
+   "ms": 19.3,
    "answer": [
     [
      "C1",
@@ -244,7 +265,7 @@
    "question": "Which provenance states do the cells of North Macedonia in 2025 have?",
    "passed": true,
    "n_rows": 3,
-   "ms": 24.1,
+   "ms": 23.0,
    "answer": [
     [
      "carried_forward",
@@ -263,15 +284,23 @@
   "CQ3": {
    "question": "In which process phase is each forecasting model assigned?",
    "passed": true,
-   "n_rows": 9,
-   "ms": 11.1,
+   "n_rows": 11,
+   "ms": 12.1,
    "answer": [
+    [
+     "ar1",
+     "Predict"
+    ],
     [
      "catboost",
      "Predict"
     ],
     [
      "catboost_arx",
+     "Predict"
+    ],
+    [
+     "drift",
      "Predict"
     ],
     [
@@ -308,7 +337,7 @@
    "question": "Which five indicators have the highest mean |SHAP|, and for which model?",
    "passed": true,
    "n_rows": 5,
-   "ms": 12.4,
+   "ms": 11.9,
    "answer": [
     [
      "X4",
@@ -333,44 +362,4 @@
    ]
   },
   "CQ5": {
-   "question": "What are the values, provenance, edition and source of the cells of North Macedonia in 2025?",
-   "passed": true,
-   "n_rows": 19,
-   "ms": 23.3,
-   "answer": [
-    [
-     "C1",
-     "10.130408859167302",
-     "official"
-    ],
-    [
-     "C2",
-     "0.751596",
-     "carried_forward"
-    ],
-    [
-     "DMI",
-     "50.022361110973485",
-     "constructed"
-    ],
-    [
-     "X1",
-     "108.38712260883",
-     "carried_forward"
-    ],
-    [
-     "X10",
-     "0.66415",
-     "carried_forward"
-    ],
-    [
-     "X2",
-     "29.8921727758887",
-     "carried_forward"
-    ],
-    [
-     "X3",
-     "0.70704",
-     "carried_forward"
-    ],
-    
+   "question": "What a

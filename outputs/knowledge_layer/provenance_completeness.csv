@@ -1,0 +1,31 @@
+value_type,cells,requirement,graph,records,note
+published_edition,561,provenance state,1.0,1.0,
+published_edition,561,source,1.0,1.0,
+published_edition,561,processing phase,1.0,1.0,
+published_api,1756,provenance state,1.0,1.0,
+published_api,1756,source,1.0,1.0,
+published_api,1756,processing phase,1.0,1.0,
+carried,432,provenance state,1.0,1.0,
+carried,432,source,1.0,1.0,
+carried,432,processing phase,1.0,1.0,
+reconstructed,200,provenance state,1.0,1.0,
+reconstructed,200,source,1.0,1.0,
+reconstructed,200,processing phase,1.0,1.0,
+constructed,168,provenance state,1.0,1.0,
+constructed,168,source,1.0,1.0,
+constructed,168,processing phase,1.0,1.0,
+published_edition,561,edition,1.0,1.0,
+published_edition,561,retrieval method,1.0,1.0,
+published_api,1756,edition,1.0,1.0,
+published_api,1756,retrieval method,1.0,1.0,
+published_edition,561,verification,1.0,1.0,
+published_edition,561,edition date,0.0,1.0,
+published_edition,561,source URL,0.0,1.0,
+published_edition,561,retrieval time,0.0,1.0,
+published_edition,561,file checksum (SHA-256),0.0,1.0,
+published_api,1756,retrieval time,1.0,1.0,graph: dmi:retrievedAt of the WDI source (one timestamp per vintage)
+published_api,1756,request URL and response checksum,0.0,0.4635535307517084,recorded per request for Z1-Z6 only (vintage metadata); not recorded for the main WDI vintage
+carried,432,published value it was carried from,0.0,0.0,not recorded
+reconstructed,200,position of the reconstruction,1.0,1.0,
+reconstructed,200,imputer and its parameters,0.0,1.0,dataset level: config/imputation.yaml and results/imputation
+constructed,168,constituent values and weights,0.0,1.0,dataset level: config/index.yaml and the cells of X1-X10

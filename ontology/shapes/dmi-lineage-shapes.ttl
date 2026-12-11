@@ -1,0 +1,56 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dmi: <http://purl.org/dmi-framework#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Shapes of the lineage layer (scripts/lineage_layer.py), validated on the knowledge graph plus the layer.
+
+dmi:PublishedLineageShape a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:select "PREFIX dmi: <http://purl.org/dmi-framework#> SELECT ?this WHERE { ?this dmi:hasProvenance dmi:Prov_official }" ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dmi:SourceFile ;
+        sh:message "a published cell is derived from exactly one source file" ] .
+
+dmi:CarriedLineageShape a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:select "PREFIX dmi: <http://purl.org/dmi-framework#> SELECT ?this WHERE { ?this dmi:hasProvenance dmi:Prov_carried_forward }" ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dmi:ScoreEntry ;
+        sh:message "a carried cell is derived from exactly one cell" ] ;
+    sh:property [ sh:path ( prov:wasDerivedFrom dmi:hasProvenance ) ; sh:hasValue dmi:Prov_official ;
+        sh:message "a carried cell is derived from a published cell" ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:hasValue dmi:Activity_Carry ] ;
+    sh:property [ sh:path dmi:carryDistance ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 2 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "a carried cell and its source differ in indicator, country or value" ;
+        sh:select """PREFIX dmi: <http://purl.org/dmi-framework#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+  $this prov:wasDerivedFrom ?s .
+  { $this dmi:entryIndicator ?i . FILTER NOT EXISTS { ?s dmi:entryIndicator ?i } }
+  UNION { $this dmi:entryCountry ?c . FILTER NOT EXISTS { ?s dmi:entryCountry ?c } }
+  UNION { $this dmi:matrixValue ?v . ?s dmi:matrixValue ?w . FILTER (?v != ?w) }
+}""" ] .
+
+dmi:ReconstructedLineageShape a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:select "PREFIX dmi: <http://purl.org/dmi-framework#> SELECT ?this WHERE { ?this dmi:hasProvenance dmi:Prov_mice_imputed }" ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:hasValue dmi:Activity_MICE ] .
+
+dmi:ConstructedLineageShape a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:select "PREFIX dmi: <http://purl.org/dmi-framework#> SELECT ?this WHERE { ?this dmi:hasProvenance dmi:Prov_constructed }" ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:class dmi:ScoreEntry ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:hasValue dmi:Activity_Index ] .
+
+dmi:SourceFileShape a sh:NodeShape ;
+    sh:targetClass dmi:SourceFile ;
+    sh:property [ sh:path dmi:sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path dcterms:issued ; sh:minCount 1 ] ;
+    sh:or ( [ sh:path dcat:downloadURL ; sh:minCount 1 ] [ sh:path dmi:localPath ; sh:minCount 1 ] ) .
+
+dmi:ActivityShape a sh:NodeShape ;
+    sh:targetNode dmi:Activity_Carry, dmi:Activity_MICE, dmi:Activity_Index ;
+    sh:property [ sh:path dmi:configFile ; sh:minCount 1 ] ;
+    sh:property [ sh:path dmi:configSha256 ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .

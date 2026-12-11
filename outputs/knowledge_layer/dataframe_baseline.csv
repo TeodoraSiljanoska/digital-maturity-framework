@@ -1,0 +1,12 @@
+case,detected,rules,violations,check_ms
+F0 unmodified tables (negative control),False,,0,18.5
+F1 duplicate cell with a different value,True,R1 key unique; R6 published-year count matches cells,3,18.2
+F2 year outside 2012-2025,True,R2 year in 2012-2025,1,38.2
+F3 cell without provenance,True,R3 provenance present; R6 published-year count matches cells,2,26.7
+F4 context cell marked as reconstructed,True,R4 context cells not reconstructed; R6 published-year count matches cells,2,25.7
+F5 context indicator placed in a DMI pillar,True,R5 context indicators outside the composite,1,25.6
+F6 series count disagrees with its cells,True,R6 published-year count matches cells,1,25.7
+"F7 p-value outside [0, 1]",True,"R7 p-value in [0, 1]",1,25.6
+F8 country also typed as indicator,True,R8 indicator and country ids disjoint,1,22.3
+F9 cell with two provenance states,True,R1 key unique; R9 one provenance state per cell,3,17.5
+F10 cell linked to another country's series,True,R10 cell and series agree,1,20.4

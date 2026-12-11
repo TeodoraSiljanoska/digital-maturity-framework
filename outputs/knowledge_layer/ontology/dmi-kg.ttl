@@ -608,6 +608,17 @@ dmi:Expl_SHAP_X9 a dmi:Explanation,
     dmi:explainsOutput dmi:Model_ridge ;
     dmi:meanAbsShap 0.5435578280973765 .
 
+dmi:FS_DMI_mice_ar1 a dmi:ForecastScore,
+        owl:NamedIndividual ;
+    dmi:assignedToPhase dmi:Phase_Predict ;
+    dmi:ciHigh -0.3434145921165413 ;
+    dmi:ciLow -0.7976693770424701 ;
+    dmi:deltaRmseVsPersistence -0.575879708371122 ;
+    dmi:forecastTarget "DMI_mice" ;
+    dmi:mae 1.0558854564115865 ;
+    dmi:rmse 1.4587520629190351 ;
+    dmi:scoredModel dmi:Model_ar1 .
+
 dmi:FS_DMI_mice_catboost a dmi:ForecastScore,
         owl:NamedIndividual ;
     dmi:assignedToPhase dmi:Phase_Predict ;
@@ -629,6 +640,17 @@ dmi:FS_DMI_mice_catboost_arx a dmi:ForecastScore,
     dmi:mae 1.69484414578107 ;
     dmi:rmse 2.257811814587194 ;
     dmi:scoredModel dmi:Model_catboost_arx .
+
+dmi:FS_DMI_mice_drift a dmi:ForecastScore,
+        owl:NamedIndividual ;
+    dmi:assignedToPhase dmi:Phase_Predict ;
+    dmi:ciHigh -0.2396871105031699 ;
+    dmi:ciLow -0.6564070880535938 ;
+    dmi:deltaRmseVsPersistence -0.466942852097451 ;
+    dmi:forecastTarget "DMI_mice" ;
+    dmi:mae 1.1691868978306037 ;
+    dmi:rmse 1.567688919192706 ;
+    dmi:scoredModel dmi:Model_drift .
 
 dmi:FS_DMI_mice_ols a dmi:ForecastScore,
         owl:NamedIndividual ;
@@ -656,11 +678,11 @@ dmi:FS_DMI_mice_random_forest a dmi:ForecastScore,
         owl:NamedIndividual ;
     dmi:assignedToPhase dmi:Phase_Predict ;
     dmi:ciHigh 1.3843816817723118 ;
-    dmi:ciLow 0.6557745410976527 ;
-    dmi:deltaRmseVsPersistence 1.029250392173343 ;
+    dmi:ciLow 0.655774541097654 ;
+    dmi:deltaRmseVsPersistence 1.0292503921733434 ;
     dmi:forecastTarget "DMI_mice" ;
-    dmi:mae 2.48859979303978 ;
-    dmi:rmse 3.0638821634635 ;
+    dmi:mae 2.4885997930397803 ;
+    dmi:rmse 3.0638821634635005 ;
     dmi:scoredModel dmi:Model_random_forest .
 
 dmi:FS_DMI_mice_ridge a dmi:ForecastScore,
@@ -707,6 +729,17 @@ dmi:FS_DMI_mice_xgboost a dmi:ForecastScore,
     dmi:rmse 2.6379214693160704 ;
     dmi:scoredModel dmi:Model_xgboost .
 
+dmi:FS_DMI_official_only_ar1 a dmi:ForecastScore,
+        owl:NamedIndividual ;
+    dmi:assignedToPhase dmi:Phase_Predict ;
+    dmi:ciHigh -0.2623801744220193 ;
+    dmi:ciLow -0.8011936095839708 ;
+    dmi:deltaRmseVsPersistence -0.5416460198696837 ;
+    dmi:forecastTarget "DMI_official_only" ;
+    dmi:mae 1.1987524918369843 ;
+    dmi:rmse 1.6373041670006527 ;
+    dmi:scoredModel dmi:Model_ar1 .
+
 dmi:FS_DMI_official_only_catboost a dmi:ForecastScore,
         owl:NamedIndividual ;
     dmi:assignedToPhase dmi:Phase_Predict ;
@@ -728,6 +761,17 @@ dmi:FS_DMI_official_only_catboost_arx a dmi:ForecastScore,
     dmi:mae 1.735103817827001 ;
     dmi:rmse 2.3678328677769467 ;
     dmi:scoredModel dmi:Model_catboost_arx .
+
+dmi:FS_DMI_official_only_drift a dmi:ForecastScore,
+        owl:NamedIndividual ;
+    dmi:assignedToPhase dmi:Phase_Predict ;
+    dmi:ciHigh -0.1363143576646293 ;
+    dmi:ciLow -0.6138676616853328 ;
+    dmi:deltaRmseVsPersistence -0.4040752045183777 ;
+    dmi:forecastTarget "DMI_official_only" ;
+    dmi:mae 1.3266356872292009 ;
+    dmi:rmse 1.7748749823519587 ;
+    dmi:scoredModel dmi:Model_drift .
 
 dmi:FS_DMI_official_only_ols a dmi:ForecastScore,
         owl:NamedIndividual ;
@@ -754,12 +798,12 @@ dmi:FS_DMI_official_only_persistence a dmi:ForecastScore,
 dmi:FS_DMI_official_only_random_forest a dmi:ForecastScore,
         owl:NamedIndividual ;
     dmi:assignedToPhase dmi:Phase_Predict ;
-    dmi:ciHigh 1.5662680727367988 ;
-    dmi:ciLow 0.2755140884648495 ;
-    dmi:deltaRmseVsPersistence 0.9466252639942084 ;
+    dmi:ciHigh 1.5662680727368017 ;
+    dmi:ciLow 0.2755140884648518 ;
+    dmi:deltaRmseVsPersistence 0.9466252639942104 ;
     dmi:forecastTarget "DMI_official_only" ;
-    dmi:mae 2.366686383385774 ;
-    dmi:rmse 3.125575450864545 ;
+    dmi:mae 2.366686383385776 ;
+    dmi:rmse 3.125575450864547 ;
     dmi:scoredModel dmi:Model_random_forest .
 
 dmi:FS_DMI_official_only_ridge a dmi:ForecastScore,
@@ -44354,6 +44398,12 @@ dmi:MissingState a owl:Class ;
     rdfs:label "No value" ;
     rdfs:subClassOf dmi:ProvenanceState .
 
+dmi:Model_ar1 a dmi:ModelOutput,
+        owl:NamedIndividual ;
+    rdfs:label "ar1" ;
+    dmi:assignedToPhase dmi:Phase_Predict ;
+    rdfs:comment "Reference forecast: pooled first-order autoregression of the DMI" .
+
 dmi:Model_catboost a dmi:ModelOutput,
         owl:NamedIndividual ;
     rdfs:label "catboost" ;
@@ -44365,6 +44415,12 @@ dmi:Model_catboost_arx a dmi:ModelOutput,
     rdfs:label "catboost_arx" ;
     dmi:assignedToPhase dmi:Phase_Predict ;
     rdfs:comment "CatBoost with the lagged DMI as an extra input" .
+
+dmi:Model_drift a dmi:ModelOutput,
+        owl:NamedIndividual ;
+    rdfs:label "drift" ;
+    dmi:assignedToPhase dmi:Phase_Predict ;
+    rdfs:comment "Reference forecast: random walk with drift (mean annual change of the DMI in the training window)" .
 
 dmi:Model_ols a dmi:ModelOutput,
         owl:NamedIndividual ;
@@ -46927,10 +46983,6 @@ dmi:ForecastScore a owl:Class ;
 dmi:ModelOutput a owl:Class ;
     rdfs:subClassOf dmi:Cdec .
 
-dmi:Phase_Predict a dmi:ProcessPhase ;
-    rdfs:label "Predict" ;
-    dmi:precedes dmi:Phase_Explain .
-
 dmi:Estimate a owl:Class ;
     rdfs:label "Estimate" ;
     rdfs:comment "Coefficient of a panel model attached to one indicator, with standard error and p-value." ;
@@ -46940,6 +46992,10 @@ dmi:Indicator a owl:Class ;
     rdfs:label "Indicator" ;
     rdfs:comment "Reusable measured or constructed variable with a project IRI (http://purl.org/dmi-framework#Ind_*), not a registered PURL." ;
     rdfs:subClassOf dmi:Ctax .
+
+dmi:Phase_Predict a dmi:ProcessPhase ;
+    rdfs:label "Predict" ;
+    dmi:precedes dmi:Phase_Explain .
 
 dmi:Phase_Analyse a dmi:ProcessPhase ;
     rdfs:label "Analyse" ;

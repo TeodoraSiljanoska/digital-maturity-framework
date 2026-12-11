@@ -28,7 +28,7 @@ from common.io import ensure_dir, write_json  # noqa: E402
 from knowledge_layer import association, context, cq, metadata, timeseries, validate  # noqa: E402
 from knowledge_layer.graph import DMI, GraphBuilder, load_yaml, qb_structure  # noqa: E402
 
-VERSION = "3.1.0"
+VERSION = "3.3.0"
 
 
 def main() -> None:
@@ -91,6 +91,10 @@ def main() -> None:
     qbs.serialize(ROOT / "ontology" / "dmi-qb-structure.ttl", format="turtle")
     timing["serialise"] = time.perf_counter() - t
     cells.to_csv(od / "cells.csv", index=False)
+    t = time.perf_counter()
+    summary["owl_metrics"] = validate.owl_metrics(od / "dmi-kg.owl")
+    timing["owl_metrics"] = time.perf_counter() - t
+    write_json(od / "owl_metrics.json", summary["owl_metrics"])
 
     def count(cls):
         return len(set(g.subjects(RDF.type, DMI[cls])))

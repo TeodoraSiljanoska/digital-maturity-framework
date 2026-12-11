@@ -1,0 +1,5 @@
+countries,triples,individuals,cells,series,hermit_consistent,hermit_reason_s,hermit_reason_s_runs,shacl_conforms,shacl_s
+3,12714,1037,778,57,True,4.39,4.59;4.24;4.39,True,39.17
+6,23221,1880,1564,114,True,7.53,7.84;7.53;7.51,True,78.4
+9,33562,2711,2338,171,True,12.25,11.78;12.25;12.28,True,119.79
+12,43969,3547,3117,228,True,17.88,17.88;17.71;18.18,True,164.29

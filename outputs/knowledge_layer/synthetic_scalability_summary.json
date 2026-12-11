@@ -1,0 +1,12 @@
+{
+  "factors": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "hermit_runs_per_size": 3,
+  "growth_exponent_hermit": 2.070766116862008,
+  "growth_exponent_shacl": 1.1477629835116767,
+  "note": "exponent b of time ~ cells^b over the four synthetic sizes (factor 1 is the published graph)"
+}

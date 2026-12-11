@@ -1,0 +1,12 @@
+{
+  "sizes_countries": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "hermit_runs_per_size": 3,
+  "growth_exponent_hermit": 1.0026010891450696,
+  "growth_exponent_shacl": 1.0302347810747188,
+  "note": "exponent b of time ~ cells^b, least squares on the logarithms over the four sizes"
+}

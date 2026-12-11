@@ -1,10 +1,11 @@
 """Figures of the knowledge-layer evaluation (600 dpi PNG, English labels).
 
-    python scripts/export_knowledge_figures.py
+    python scripts/export_knowledge_figures.py                  # all figures
+    python scripts/export_knowledge_figures.py rolling_origin   # only the named ones
 
 Reads only artifacts written by run_knowledge_layer.py, run_fault_injection.py
-and build_powerbi_project.py, and the Protégé / Power BI screenshots stored next
-to them; writes outputs/knowledge_layer/figures/.
+and build_powerbi_project.py, and the Protégé / Power BI screenshots stored
+next to them; writes outputs/knowledge_layer/figures/.
 """
 
 from __future__ import annotations
@@ -194,9 +195,17 @@ def protege():
 def rolling_origin():
     sc = pd.read_csv(KL / "timeseries/rolling_origin_scores.csv")
     pr = pd.read_csv(KL / "timeseries/rolling_origin_predictions.csv")
-    names = {"persistence": "Persistence", "ridge_arx": "Ridge + lagged DMI", "ols": "OLS", "ridge": "Ridge",
+    names = {"persistence": "Persistence", "drift": "Random walk with drift", "ar1": "AR(1) of the DMI",
+             "ridge_arx": "Ridge + lagged DMI", "ols": "OLS", "ridge": "Ridge",
              "catboost_arx": "CatBoost + lagged DMI", "catboost": "CatBoost", "svr": "SVR", "xgboost": "XGBoost",
              "random_forest": "Random forest"}
+    # since v3.3.0 the two reference forecasts are rows of the scores table; scores written by v3.1.0 give the figure without them
+    ref_path = KL / "timeseries/rolling_origin_reference_predictions.csv"
+    refs = None
+    if {"drift", "ar1"} <= set(sc.model) and ref_path.exists():
+        refs = pd.read_csv(ref_path)
+    else:
+        names.pop("drift"); names.pop("ar1")
     order = list(names)
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.3), gridspec_kw={"width_ratios": [1.15, 1], "wspace": 0.45})
     ax = axes[0]
@@ -210,7 +219,7 @@ def rolling_origin():
     ax.set_yticks(range(len(order))); ax.set_yticklabels([names[m] for m in order], fontsize=7)
     ax.invert_yaxis()
     ax.set_xlabel("RMSE minus persistence RMSE (DMI points)\n95% country-cluster bootstrap interval")
-    ax.legend(loc="upper right", fontsize=6.0)
+    ax.legend(fontsize=6.0, loc="upper center", bbox_to_anchor=(0.5, -0.36), ncol=1)
     ax.set_title("(a) Accuracy relative to persistence, 96 forecasts", fontsize=8, loc="left")
     ax = axes[1]
     g = pr[pr.target == "DMI_official_only"]
@@ -218,6 +227,10 @@ def rolling_origin():
                         ("catboost", ORANGE, "CatBoost"), ("random_forest", VIOLET, "Random forest")):
         r = g.assign(e=(g[f"pred_{m}"] - g.y) ** 2).groupby("origin")["e"].mean() ** 0.5
         ax.plot(r.index + 1, r.values, marker="o", ms=4, lw=1.6, color=col, label=lab)
+    if refs is not None:
+        g = refs[refs.target == "DMI_official_only"]
+        r = g.assign(e=(g.pred_ar1 - g.y) ** 2).groupby("origin")["e"].mean() ** 0.5
+        ax.plot(r.index + 1, r.values, marker="o", ms=4, lw=1.6, color=AQUA, label="AR(1) of the DMI")
     ax.set_xlabel("Forecast year (origin + 1)"); ax.set_ylabel("RMSE (DMI points)")
     ax.set_xticks(range(2018, 2026)); ax.set_xticklabels([str(y) for y in range(2018, 2026)], rotation=45, fontsize=6.5)
     ax.legend(fontsize=6.0, loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=2)
@@ -268,10 +281,9 @@ def powerbi():
 
 
 if __name__ == "__main__":
-    architecture()
-    provenance_raster()
-    ontology_diagram()
-    protege()
-    rolling_origin()
-    context()
-    powerbi()
+    import sys
+
+    figures = {f.__name__: f for f in (architecture, provenance_raster, ontology_diagram, protege, rolling_origin, context, powerbi)}
+    # python scripts/export_knowledge_figures.py rolling_origin   -> only the named figures; no argument -> all
+    for name in sys.argv[1:] or list(figures):
+        figures[name]()

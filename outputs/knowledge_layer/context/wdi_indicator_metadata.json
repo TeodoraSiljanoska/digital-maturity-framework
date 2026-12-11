@@ -1,0 +1,56 @@
+{
+  "Z1": {
+    "code": "IT.NET.SECR.P6",
+    "name": "Secure Internet servers (per 1 million people)",
+    "unit": "",
+    "source": "World Development Indicators",
+    "source_organization": "Secure Server Survey, Netcraft, uri: http://www.netcraft.com/;\nWorld Bank population estimates, World Bank (WB)",
+    "definition": "The number of distinct, publicly-trusted TLS/SSL certificates found in the Netcraft Secure Server Survey (by hosting country), per 1 million people.",
+    "retrieved": "2026-11-17"
+  },
+  "Z2": {
+    "code": "TX.VAL.ICTG.ZS.UN",
+    "name": "ICT goods exports (% of total goods exports)",
+    "unit": "",
+    "source": "World Development Indicators",
+    "source_organization": "UNCTADstat database, UN Conference on Trade and Development (UNCTAD), uri: http://unctadstat.unctad.org/ReportFolders/reportFolders.aspx",
+    "definition": "Information and communication technology goods exports include computers and peripheral equipment, communication equipment, consumer electronic equipment, electronic components, and other information and technology goods (miscellaneous).",
+    "retrieved": "2026-11-17"
+  },
+  "Z3": {
+    "code": "TX.VAL.TECH.MF.ZS",
+    "name": "High-technology exports (% of manufactured exports)",
+    "unit": "",
+    "source": "World Development Indicators",
+    "source_organization": "Comtrade database, United Nations (UN), uri: comtrade.un.org, publisher: UN Statistics Division;\nWorld Integrated Trade Solution system (WITS), World Bank (WB), uri: https://wits.worldbank.org/",
+    "definition": "High-technology exports are products with high R&D intensity, such as in aerospace, computers, pharmaceuticals, scientific instruments, and electrical machinery.",
+    "retrieved": "2026-11-17"
+  },
+  "Z4": {
+    "code": "SE.TER.ENRR",
+    "name": "School enrollment, tertiary (% gross)",
+    "unit": "",
+    "source": "World Development Indicators",
+    "source_organization": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-03-19, date published: 2026-02",
+    "definition": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Tertiary education, whether or not to an advanced research qualification, normally requires, as a minimum condition of admission, the successful completion of education at the secondary level.",
+    "retrieved": "2026-11-17"
+  },
+  "Z5": {
+    "code": "SP.POP.SCIE.RD.P6",
+    "name": "Researchers in R&D (per million people)",
+    "unit": "",
+    "source": "World Development Indicators",
+    "source_organization": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
+    "definition": "The number of researchers engaged in Research &Development (R&D), expressed as per million. Researchers are professionals who conduct research and improve or develop concepts, theories, models techniques instrumentation, software of operational methods. R&D covers basic research, applied research, and experimental development.",
+    "retrieved": "2026-11-17"
+  },
+  "Z6": {
+    "code": "IQ.SPI.OVRL",
+    "name": "Statistical performance indicators (SPI): Overall score (scale 0-100)",
+    "unit": "",
+    "source": "World Development Indicators",
+    "source_organization": "Statistical Performance Indicators, World Bank (WB), uri: https://datacatalog.worldbank.org/dataset/statistical-performance-indicators",
+    "definition": "The SPI overall score is a composite score measuring country performance across five pillars: data use, data services, data products, data sources, and data infrastructure.  The new Statistical Performance Indicators (SPI) will replace the Statistical Capacity Index (SCI), which the World Bank has regularly published since 2004. Although the goals are the same, to offer a better tool to measure the statistical systems of countries, the new SPI framework has expanded into new areas including in the areas of data use, administrative data, geospatial data, data services, and data infrastructure. The SPI provides a framework that can help countries measure where they stand in several dimensions and offers an ambitious measurement agenda for the international community.",
+    "retrieved": "2026-11-17"
+  }
+}

@@ -74,6 +74,110 @@ Refresh. The published project expects the repository at
 `C:\digital-maturity-framework`; elsewhere, change the `DataFolder` parameter
 (Transform data → Edit parameters) or rebuild the project as above.
 
+## Version 3.2: robustness checks
+
+The graph, the Power BI project and every v3.1 result are unchanged. Four
+scripts test how far the reported results depend on the choices behind them;
+each reads the stored outputs and writes its own files.
+
+```bash
+python scripts/multiplicity_check.py             # Holm adjustment of the comparisons
+python scripts/robustness_checks.py              # small-cluster inference, reference forecasts, target and carry checks
+python scripts/reconstruction_backcast_check.py  # reconstruction error under the real missingness pattern
+python scripts/scalability_check.py              # HermiT and SHACL on sub-graphs of 3 to 12 countries (needs Java)
+python scripts/export_knowledge_figures.py rolling_origin
+```
+
+- Two forecasts that use only the index's own past (random walk with drift,
+  pooled AR(1)) are more accurate than persistence and than every model of the
+  rolling-origin run, on both targets.
+- Reconstructed cells that lie before the first publication of a series are no
+  more accurate than carrying the first published value back; the masked-cell
+  benchmark of the pipeline measures interpolation only.
+- With 12 clusters, the association of ICT goods exports (Z2) with the DMI is
+  stable in sign but does not survive Holm adjustment under the wild cluster
+  bootstrap.
+
+Details and numbers: `CHANGELOG.md`.
+
+## Version 3.3: reference forecasts in the main run and in the graph
+
+The two reference forecasts of v3.2 (random walk with drift, pooled AR(1)) are
+now scored by the knowledge layer itself, next to the models, so the graph, the
+competency questions and the Power BI project carry them. The models, their
+predictions and their scores are unchanged.
+
+```bash
+python scripts/run_knowledge_layer.py --skip-faults   # graph with 22 forecast scores, checks, OWL API metrics
+python scripts/run_fault_injection.py
+python scripts/multiplicity_check.py
+python scripts/robustness_checks.py                   # also checks its reference rows against the main run
+python scripts/scalability_check.py
+python scripts/build_powerbi_project.py --data-folder "<repository>\outputs\knowledge_layer\powerbi\data"
+```
+
+- `outputs/knowledge_layer/timeseries/rolling_origin_scores.csv` has 22 rows
+  (11 forecasts, two targets); the reference predictions are in
+  `rolling_origin_reference_predictions.csv`.
+- Competency question CQ12 (which forecasts beat persistence with an interval
+  below zero) now returns the autoregression and the drift forecast for both
+  targets, next to Ridge with the lagged DMI on the reconstructed panel.
+- `outputs/knowledge_layer/ontology/owl_metrics.json`: axiom and entity counts
+  read with the OWL API bundled with HermiT (`knowledge_layer.validate.owl_metrics`,
+  needs a JDK 11 or later). For the graph of v3.1 they equal the counts shown
+  by Protégé 5.6.9.
+- The Power BI screenshots stored with the project are those of v3.1; refresh
+  the report in Power BI Desktop to see the two reference forecasts.
+
+## Version 3.4: evidence for the description of the framework
+
+Nothing of v3.3 is regenerated; three scripts add evidence (details in `CHANGELOG.md`).
+
+```bash
+python scripts/point_in_time_check.py   # forecasting target without information after the origin
+python scripts/review_evidence.py       # query latency, SHACL catalogue, provenance coverage, WDI metadata
+python scripts/fault_diagnostics.py     # negative control and SHACL diagnostics of the ten faults (about 40 min)
+```
+
+## Version 3.5: provenance completeness and release manifest
+
+Nothing is regenerated; two scripts describe the provenance that is recorded and the files of a release.
+
+```bash
+python scripts/provenance_completeness.py   # completeness by value type and requirement, graph vs pipeline records
+python scripts/release_manifest.py          # SHA-256 of the files behind the reported results (DOI empty until archived)
+```
+
+## Version 3.6: dataframe baseline and new Power BI screenshots
+
+The ten faults of the fault-injection test checked on the pipeline tables with pandas rules, without the graph
+(details in `CHANGELOG.md`).
+
+```bash
+python scripts/dataframe_baseline.py        # negative control and the ten faults, ten pandas rules
+```
+
+## Version 3.7: integrity constraints on the faulty copies
+
+```bash
+python scripts/integrity_on_faults.py       # IC-1...IC-14 on the unmodified graph and the ten faulty copies, five runs each
+```
+
+## Version 3.8: temporal invariance and acquisition records
+
+```bash
+python scripts/temporal_invariance_check.py   # forecasts at origin T with the later years perturbed or deleted
+python scripts/independent_record_check.py    # graph values and provenance states against the acquisition records
+```
+
+## Version 3.9: lineage layer, ETS and Theta, synthetic scalability
+
+```bash
+python scripts/lineage_layer.py                 # PROV-O lineage of every cell in dmi-lineage.ttl, SHACL and controls
+python scripts/classical_baselines.py           # ETS and Theta on the 96 rolling-origin forecasts
+python scripts/synthetic_scalability_check.py   # HermiT, SHACL and peak memory on 12, 24, 48 and 96 countries
+```
+
 ### Licence and citation
 
 Code: MIT (`LICENSE`). Derived data: CC BY 4.0 (`LICENSE-DATA`); third-party

@@ -1,0 +1,12 @@
+case,detected,violated,median_s,iqr_s,reps
+F0 unmodified graph (negative control),False,,3.21,0.24,5
+F1 duplicate cell with a different value,True,IC-12,2.94,0.55,5
+F2 year outside 2012-2025,False,,3.0,0.15,5
+F3 cell without provenance,False,,2.95,0.03,5
+F4 context cell marked as reconstructed,False,,3.16,0.38,5
+F5 context indicator placed in a DMI pillar,False,,3.09,0.38,5
+F6 series count disagrees with its cells,False,,3.09,0.11,5
+"F7 p-value outside [0, 1]",False,,3.01,0.03,5
+F8 country also typed as indicator,False,,3.2,0.48,5
+F9 cell with two provenance states,False,,3.18,0.29,5
+F10 cell linked to another country's series,False,,3.11,0.04,5

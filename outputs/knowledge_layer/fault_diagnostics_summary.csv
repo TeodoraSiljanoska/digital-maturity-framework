@@ -1,0 +1,12 @@
+case,kind,hermit_consistent,shacl_conforms,shacl_results,shapes,components,hermit_s,shacl_s
+F0 unmodified graph (negative control),control,True,True,0,,,21.14,191.68
+F1 duplicate cell with a different value,key,True,False,3,ScoreEntryShape; TimeSeriesShape,SPARQLConstraintComponent,17.32,161.96
+F2 year outside 2012-2025,range,False,False,1,ScoreEntryShape/year,MaxInclusiveConstraintComponent,5.54,174.43
+F3 cell without provenance,completeness,True,False,2,ScoreEntryShape/hasProvenance; TimeSeriesShape,MinCountConstraintComponent; SPARQLConstraintComponent,19.12,175.53
+F4 context cell marked as reconstructed,policy,False,False,2,ScoreEntryShape; TimeSeriesShape,SPARQLConstraintComponent,4.13,174.78
+F5 context indicator placed in a DMI pillar,policy,False,False,1,ContextIndicatorShape/belongsToPillar,MaxCountConstraintComponent,3.83,191.94
+F6 series count disagrees with its cells,aggregate,True,False,1,TimeSeriesShape,SPARQLConstraintComponent,24.61,209.59
+"F7 p-value outside [0, 1]",range,False,False,1,EstimateShape/pValue,MaxInclusiveConstraintComponent,3.83,188.7
+F8 country also typed as indicator,typing,False,False,3,IndicatorShape/hasSource; IndicatorShape/indicatorId; IndicatorShape/obtainedBy,MinCountConstraintComponent,3.92,176.37
+F9 cell with two provenance states,functional,False,False,1,ScoreEntryShape/hasProvenance,MaxCountConstraintComponent,3.98,192.88
+F10 cell linked to another country's series,cross-reference,True,False,3,ScoreEntryShape; TimeSeriesShape,SPARQLConstraintComponent,19.82,175.66

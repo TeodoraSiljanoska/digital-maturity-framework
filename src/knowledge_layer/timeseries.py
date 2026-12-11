@@ -7,12 +7,19 @@ window only (at most two years, as in the main pipeline), the remaining
 feature gaps are filled with training medians, and no imputer is fitted. The
 target year T + 1 is forecast from predictors of year T. A persistence
 forecast (DMI of year T) is the reference every model has to beat.
+
+Since version 3.3.0 the run also scores two reference forecasts that use only
+the index's own past, a random walk with drift and a pooled first-order
+autoregression. They are fitted on the same expanding window, written to
+rolling_origin_reference_predictions.csv and added to
+rolling_origin_scores.csv, so that the knowledge graph, the competency
+questions and the Power BI project carry them next to the models.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, Iterable, List
 
 import numpy as np
 import pandas as pd
@@ -30,6 +37,8 @@ logger = get_logger("dmf.knowledge.timeseries")
 
 CORE = [f"X{i}" for i in range(1, 11)] + ["C1", "C2"]
 ORIGINS = list(range(2017, 2025))  # last training year T; forecast year T + 1
+KEYS = ["country_iso3", "year"]
+REFERENCES = ["drift", "ar1"]  # forecasts from the index's own past, scored next to the models
 
 
 def official_values(root: Path) -> pd.DataFrame:
@@ -63,11 +72,20 @@ def _models(seed: int) -> Dict[str, Callable[[], Any]]:
     }
 
 
-def _design(official: pd.DataFrame, target: pd.Series, origin: int, k: int = 2) -> pd.DataFrame:
-    """Rows (country, t) with predictors of year t-1 built from data of years <= origin."""
+def _design(official: pd.DataFrame, target: pd.Series, origin: int, k: int = 2, backfill: bool = True) -> pd.DataFrame:
+    """Rows (country, t) with predictors of year t-1 built from data of years <= origin.
+
+    Gaps are carried at most ``k`` years inside the window, forward and backward as
+    in the main pipeline. The backward step can give a training row a predictor
+    published one or two years after its nominal year (never after ``origin``);
+    ``backfill=False`` carries forward only and is used as a sensitivity check.
+    """
     win = official[official["year"] <= origin].sort_values(["country_iso3", "year"]).copy()
     for c in CORE:
-        win[c] = win.groupby("country_iso3")[c].transform(lambda s: s.ffill(limit=k).bfill(limit=k))
+        if backfill:
+            win[c] = win.groupby("country_iso3")[c].transform(lambda s: s.ffill(limit=k).bfill(limit=k))
+        else:
+            win[c] = win.groupby("country_iso3")[c].transform(lambda s: s.ffill(limit=k))
     feats = win.rename(columns={c: f"{c}_lag1" for c in CORE})
     feats["year"] = feats["year"] + 1
     df = feats.merge(target.rename("y").reset_index(), on=["country_iso3", "year"], how="inner")
@@ -77,13 +95,21 @@ def _design(official: pd.DataFrame, target: pd.Series, origin: int, k: int = 2) 
     return df
 
 
-def rolling_origin(root: Path, target_name: str, target: pd.Series, seed: int = 42) -> pd.DataFrame:
+def rolling_origin(root: Path, target_name: str, target: pd.Series, seed: int = 42, backfill: bool = True,
+                   min_coverage: float = 0.0) -> pd.DataFrame:
+    """Expanding-window forecasts of ``target`` for every origin in ``ORIGINS``.
+
+    ``backfill`` and ``min_coverage`` exist for the sensitivity checks in
+    ``scripts/robustness_checks.py``; their defaults reproduce the published run.
+    A predictor observed in less than ``min_coverage`` of the training rows is
+    left out for that origin instead of being filled with its training median.
+    """
     official = official_values(root)
     feat_cols = [f"{c}_lag1" for c in CORE]
     preds: List[pd.DataFrame] = []
     models = _models(seed)
     for T in ORIGINS:
-        df = _design(official, target, T)
+        df = _design(official, target, T, backfill=backfill)
         train = df[df["year"] <= T].copy()
         test = df[df["year"] == T + 1].copy()
         if test.empty:
@@ -93,6 +119,9 @@ def rolling_origin(root: Path, target_name: str, target: pd.Series, seed: int = 
         Xte = test[feat_cols].fillna(med)
         # columns with no published value in the window carry no information
         keep = [c for c in feat_cols if Xtr[c].notna().all()]
+        if min_coverage > 0:
+            observed = train[feat_cols].notna().mean()
+            keep = [c for c in keep if observed[c] >= min_coverage]
         Xtr, Xte = Xtr[keep], Xte[keep]
         out = test[["country_iso3", "year", "y", "y_lag1"]].copy()
         out["origin"] = T
@@ -157,6 +186,74 @@ def score(preds: pd.DataFrame, n_boot: int = 2000, seed: int = 42) -> pd.DataFra
     return pd.DataFrame(rows).sort_values(["target", "rmse"])
 
 
+def reference_forecasts(target: pd.Series, origins: Iterable[int] = ORIGINS) -> pd.DataFrame:
+    """Persistence, random walk with drift and a pooled AR(1), all fitted on years <= origin.
+
+    The drift is the mean annual change of the index over all countries in the
+    training window; the autoregression has one intercept and one slope for all
+    countries, estimated by least squares on the same window. No predictor and
+    no value of a later year enters either forecast.
+    """
+    y = target.rename("y").reset_index()
+    lag = y.rename(columns={"y": "y_lag1"}).assign(year=lambda d: d["year"] + 1)
+    df = y.merge(lag, on=KEYS, how="inner").dropna(subset=["y", "y_lag1"])
+    rows: List[pd.DataFrame] = []
+    for origin in origins:
+        train, test = df[df["year"] <= origin], df[df["year"] == origin + 1].copy()
+        if test.empty:
+            continue
+        drift = float((train["y"] - train["y_lag1"]).mean())
+        slope, intercept = np.polyfit(train["y_lag1"].to_numpy(), train["y"].to_numpy(), 1)
+        test["origin"] = origin
+        test["pred_persistence"] = test["y_lag1"]
+        test["pred_drift"] = test["y_lag1"] + drift
+        test["pred_ar1"] = intercept + slope * test["y_lag1"]
+        test["drift"], test["ar1_intercept"], test["ar1_slope"] = drift, float(intercept), float(slope)
+        rows.append(test)
+    return pd.concat(rows, ignore_index=True)
+
+
+def score_references(refs: pd.DataFrame, n_boot: int = 2000, seed: int = 42) -> pd.DataFrame:
+    """Scores of the reference forecasts against persistence, in the layout of ``score``.
+
+    The country-cluster bootstrap is restarted for every target and its
+    resamples are shared by the two forecasts. ``score`` is left untouched, so
+    the random stream behind the published intervals of the models does not
+    change when the reference forecasts are added.
+    """
+    rows = []
+    for tgt, g in refs.groupby("target", sort=False):
+        g = g.reset_index(drop=True)
+        rng = np.random.default_rng(seed)
+        countries = g["country_iso3"].unique()
+        idx = {c: np.where(g["country_iso3"].to_numpy() == c)[0] for c in countries}
+        draws = [np.concatenate([idx[c] for c in rng.choice(countries, size=len(countries), replace=True)])
+                 for _ in range(n_boot)]
+        base = (g["pred_persistence"] - g["y"]).to_numpy()
+        base_origin = g.assign(e=base).groupby("origin")["e"].apply(lambda s: np.sqrt(np.mean(s ** 2)))
+        for m in REFERENCES:
+            e = (g[f"pred_{m}"] - g["y"]).to_numpy()
+            diffs = np.array([np.sqrt(np.mean(e[ii] ** 2)) - np.sqrt(np.mean(base[ii] ** 2)) for ii in draws])
+            lo, hi = np.percentile(diffs, [2.5, 97.5])
+            per_origin = g.assign(e=e).groupby("origin")["e"].apply(lambda s: np.sqrt(np.mean(s ** 2)))
+            rmse = float(np.sqrt(np.mean(e ** 2)))
+            rows.append(
+                {
+                    "target": tgt,
+                    "model": m,
+                    "n_forecasts": int(len(e)),
+                    "rmse": rmse,
+                    "mae": float(np.mean(np.abs(e))),
+                    "delta_rmse_vs_persistence": rmse - float(np.sqrt(np.mean(base ** 2))),
+                    "delta_ci_low": float(lo),
+                    "delta_ci_high": float(hi),
+                    "origins_beating_persistence": int((per_origin < base_origin).sum()),
+                    "n_origins": int(per_origin.size),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
 def run(project_root: Path | str) -> Dict[str, Any]:
     root = Path(project_root).resolve()
     out = ensure_dir(root / "outputs" / "knowledge_layer" / "timeseries")
@@ -169,12 +266,15 @@ def run(project_root: Path | str) -> Dict[str, Any]:
 
     dmi_v3 = pd.read_parquet(root / "data/processed/dmi_panel.parquet").set_index(["country_iso3", "year"])["DMI"]
     dmi_v3b = pd.read_parquet(root / "versions/v3b_official_only/data_processed/dmi_panel.parquet").set_index(["country_iso3", "year"])["DMI"]
-    preds = pd.concat(
-        [rolling_origin(root, "DMI_mice", dmi_v3), rolling_origin(root, "DMI_official_only", dmi_v3b)],
-        ignore_index=True,
-    )
+    targets = {"DMI_mice": dmi_v3, "DMI_official_only": dmi_v3b}
+    preds = pd.concat([rolling_origin(root, name, target) for name, target in targets.items()], ignore_index=True)
     write_df(preds, out / "rolling_origin_predictions.csv")
-    scores = score(preds)
+    refs = pd.concat([reference_forecasts(target).assign(target=name) for name, target in targets.items()], ignore_index=True)
+    # the reference forecasts are scored on the same 96 forecasts and against the same persistence values
+    both = preds.merge(refs[KEYS + ["target", "pred_persistence"]], on=KEYS + ["target"], how="outer", suffixes=("", "_ref"))
+    assert len(both) == len(preds) == len(refs) and np.allclose(both["pred_persistence"], both["pred_persistence_ref"])
+    write_df(refs, out / "rolling_origin_reference_predictions.csv")
+    scores = pd.concat([score(preds), score_references(refs)], ignore_index=True).sort_values(["target", "rmse"])
     write_df(scores, out / "rolling_origin_scores.csv")
     write_json(out / "rolling_origin_protocol.json", {
         "origins": ORIGINS,
@@ -184,5 +284,11 @@ def run(project_root: Path | str) -> Dict[str, Any]:
         "feature_gap_fill": "training-set median",
         "imputer": "none",
         "bootstrap": "country-cluster, 2000 draws",
+        "reference_forecasts": {
+            "persistence": "DMI of year T",
+            "drift": "DMI of year T plus the mean annual change of the index in the training window (all countries)",
+            "ar1": "pooled first-order autoregression of the index, least squares on the training window",
+            "bootstrap": "restarted per target with the same seed; the same resamples for both reference forecasts",
+        },
     })
     return {"n_series": int(len(series)), "scores": scores.to_dict(orient="records")}

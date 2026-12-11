@@ -3,7 +3,7 @@ rolling_origin:DMI_mice,ols,-0.09003040456358136,0.513,0.802
 rolling_origin:DMI_mice,ridge,-0.08679081602640548,0.401,0.802
 rolling_origin:DMI_mice,ridge_arx,-0.2832836782734389,0.002,0.01
 rolling_origin:DMI_mice,svr,0.484411713948941,0.035,0.10500000000000001
-rolling_origin:DMI_mice,random_forest,1.0292503921733434,0.0,0.0
+rolling_origin:DMI_mice,random_forest,1.0292503921733438,0.0,0.0
 rolling_origin:DMI_mice,xgboost,0.6032896717590459,0.0,0.0
 rolling_origin:DMI_mice,catboost,0.4570961579676136,0.001,0.006
 rolling_origin:DMI_mice,catboost_arx,0.22318004329703678,0.021,0.084
@@ -11,7 +11,7 @@ rolling_origin:DMI_official_only,ols,0.055398376249951475,0.784,1.0
 rolling_origin:DMI_official_only,ridge,0.07628413201560624,0.554,1.0
 rolling_origin:DMI_official_only,ridge_arx,-0.19072251732724932,0.128,0.512
 rolling_origin:DMI_official_only,svr,0.41370853889414994,0.0,0.0
-rolling_origin:DMI_official_only,random_forest,0.9466252639942088,0.001,0.006
+rolling_origin:DMI_official_only,random_forest,0.946625263994211,0.001,0.006
 rolling_origin:DMI_official_only,xgboost,0.587607848559963,0.0,0.0
 rolling_origin:DMI_official_only,catboost,0.540673941016439,0.002,0.01
 rolling_origin:DMI_official_only,catboost_arx,0.18888268090661064,0.225,0.675

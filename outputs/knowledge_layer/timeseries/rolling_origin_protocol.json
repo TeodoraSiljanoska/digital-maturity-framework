@@ -36,5 +36,11 @@
   "carry_max_years": 2,
   "feature_gap_fill": "training-set median",
   "imputer": "none",
-  "bootstrap": "country-cluster, 2000 draws"
+  "bootstrap": "country-cluster, 2000 draws",
+  "reference_forecasts": {
+    "persistence": "DMI of year T",
+    "drift": "DMI of year T plus the mean annual change of the index in the training window (all countries)",
+    "ar1": "pooled first-order autoregression of the index, least squares on the training window",
+    "bootstrap": "restarted per target with the same seed; the same resamples for both reference forecasts"
+  }
 }

@@ -1,0 +1,20 @@
+case,kind,hermit_consistent,hermit_message,shacl_conforms,shacl_results,source_shape,component,path,focus_node,hermit_s,shacl_s
+F0 unmodified graph (negative control),control,True,,True,0,,,,,21.14,191.68
+F1 duplicate cell with a different value,key,True,,False,3,ScoreEntryShape,SPARQLConstraintComponent,,SE_X2_MKD_2020,17.32,161.96
+F1 duplicate cell with a different value,key,True,,False,3,ScoreEntryShape,SPARQLConstraintComponent,,SE_X2_MKD_2020_dup,17.32,161.96
+F1 duplicate cell with a different value,key,True,,False,3,TimeSeriesShape,SPARQLConstraintComponent,,Series_X2_MKD,17.32,161.96
+F2 year outside 2012-2025,range,False,,False,1,ScoreEntryShape/year,MaxInclusiveConstraintComponent,year,SE_X2_MKD_2020,5.54,174.43
+F3 cell without provenance,completeness,True,,False,2,ScoreEntryShape/hasProvenance,MinCountConstraintComponent,hasProvenance,SE_X2_MKD_2020,19.12,175.53
+F3 cell without provenance,completeness,True,,False,2,TimeSeriesShape,SPARQLConstraintComponent,,Series_X2_MKD,19.12,175.53
+F4 context cell marked as reconstructed,policy,False,,False,2,ScoreEntryShape,SPARQLConstraintComponent,,SE_Z1_MKD_2020,4.13,174.78
+F4 context cell marked as reconstructed,policy,False,,False,2,TimeSeriesShape,SPARQLConstraintComponent,,Series_Z1_MKD,4.13,174.78
+F5 context indicator placed in a DMI pillar,policy,False,,False,1,ContextIndicatorShape/belongsToPillar,MaxCountConstraintComponent,belongsToPillar,Ind_Z4,3.83,191.94
+F6 series count disagrees with its cells,aggregate,True,,False,1,TimeSeriesShape,SPARQLConstraintComponent,,Series_X1_MKD,24.61,209.59
+"F7 p-value outside [0, 1]",range,False,,False,1,EstimateShape/pValue,MaxInclusiveConstraintComponent,pValue,Est_mi_pooled_X2,3.83,188.7
+F8 country also typed as indicator,typing,False,,False,3,IndicatorShape/hasSource,MinCountConstraintComponent,hasSource,Country_MKD,3.92,176.37
+F8 country also typed as indicator,typing,False,,False,3,IndicatorShape/indicatorId,MinCountConstraintComponent,indicatorId,Country_MKD,3.92,176.37
+F8 country also typed as indicator,typing,False,,False,3,IndicatorShape/obtainedBy,MinCountConstraintComponent,obtainedBy,Country_MKD,3.92,176.37
+F9 cell with two provenance states,functional,False,,False,1,ScoreEntryShape/hasProvenance,MaxCountConstraintComponent,hasProvenance,SE_X2_MKD_2020,3.98,192.88
+F10 cell linked to another country's series,cross-reference,True,,False,3,ScoreEntryShape,SPARQLConstraintComponent,,SE_X2_MKD_2020,19.82,175.66
+F10 cell linked to another country's series,cross-reference,True,,False,3,TimeSeriesShape,SPARQLConstraintComponent,,Series_X2_MKD,19.82,175.66
+F10 cell linked to another country's series,cross-reference,True,,False,3,TimeSeriesShape,SPARQLConstraintComponent,,Series_X2_SRB,19.82,175.66

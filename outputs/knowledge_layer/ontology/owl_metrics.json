@@ -1,0 +1,21 @@
+{
+  "available": true,
+  "axioms": 43734,
+  "logical_axioms": 39735,
+  "declarations": 3693,
+  "classes": 65,
+  "object_properties": 38,
+  "data_properties": 37,
+  "individuals": 3580,
+  "annotation_properties": 10,
+  "subclass_of": 53,
+  "equivalent_classes": 12,
+  "disjoint_classes": 7,
+  "functional_object_properties": 12,
+  "functional_data_properties": 22,
+  "sub_property_chains": 2,
+  "class_assertions": 3612,
+  "object_property_assertions": 22908,
+  "data_property_assertions": 12983,
+  "annotation_assertions": 306
+}

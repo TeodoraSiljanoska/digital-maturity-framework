@@ -86,6 +86,8 @@ SNAPSHOT_FILES = {
 }
 MODEL_EXTRA = {
     "persistence": ("predict", "Naive forecast: the DMI of the previous year"),
+    "drift": ("predict", "Reference forecast: random walk with drift (mean annual change of the DMI in the training window)"),
+    "ar1": ("predict", "Reference forecast: pooled first-order autoregression of the DMI"),
     "ridge_arx": ("predict", "Ridge regression with the lagged DMI as an extra input"),
     "catboost_arx": ("predict", "CatBoost with the lagged DMI as an extra input"),
     "two_way_fe": ("analyse", "Two-way fixed effects (country and year), Driscoll-Kraay standard errors"),
